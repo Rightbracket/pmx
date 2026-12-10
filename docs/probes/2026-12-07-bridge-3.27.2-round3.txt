@@ -1,0 +1,2513 @@
+S: * OK [CAPABILITY AUTH=PLAIN ID IDLE IMAP4rev1 MOVE STARTTLS UIDPLUS UNSELECT] Proton Mail Bridge 03.27.02 - gluon session ID 4
+# pmx Bridge probe round 3, run 75c8a9, 2026-12-07T18:34:31Z
+C: A0001 STARTTLS
+S: A0001 OK Begin TLS negotiation now
+#    (0.002s)
+# TLS TLSv1.3 TLS_AES_128_GCM_SHA256; leaf cert sha256=<redacted>
+C: A0002 LOGIN <bridge-user> <redacted>
+S: A0002 OK [CAPABILITY AUTH=PLAIN ID IDLE IMAP4rev1 MOVE STARTTLS UIDPLUS UNSELECT] Logged in
+#    (0.007s)
+C: A0003 STATUS "All Mail" (MESSAGES UIDNEXT UIDVALIDITY)
+S: * STATUS "All Mail" (MESSAGES <n> UIDNEXT <n> UIDVALIDITY 100057525)
+S: A0003 OK STATUS
+#    (0.181s)
+# === R3 setup ===
+C: A0004 CREATE "Folders/pmx-test"
+S: A0004 OK CREATE
+#    (0.391s)
+C: A0005 CREATE "Folders/pmx-test/sub"
+S: A0005 OK CREATE
+#    (0.416s)
+C: A0006 CREATE "Labels/pmx-test-l1"
+S: A0006 OK CREATE
+#    (0.374s)
+C: A0007 CREATE "Labels/pmx-test-l2"
+S: A0007 OK CREATE
+#    (0.410s)
+C: A0008 APPEND "Folders/pmx-test" (\Seen) {302}
+S: + Ready
+C: <literal, 302 bytes>
+C| From: pmx probe <probe@pmx.invalid>
+C| To: pmx probe <probe@pmx.invalid>
+C| Subject: pmx-probe 75c8a9 P1
+C| Date: Mon, 07 Dec 2026 18:34:33 +0000
+C| Message-ID: <pmx-probe-75c8a9-p1@pmx.invalid>
+C| MIME-Version: 1.0
+C| Content-Type: text/plain; charset=utf-8
+C| 
+C| pmxprobebody75c8a9p1 test message, safe to delete.
+S: A0008 OK [APPENDUID 100058871 1] APPEND
+#    (1.935s)
+C: A0009 APPEND "Folders/pmx-test" (\Seen) {302}
+S: + Ready
+C: <literal, 302 bytes>
+C| From: pmx probe <probe@pmx.invalid>
+C| To: pmx probe <probe@pmx.invalid>
+C| Subject: pmx-probe 75c8a9 P2
+C| Date: Mon, 07 Dec 2026 18:34:35 +0000
+C| Message-ID: <pmx-probe-75c8a9-p2@pmx.invalid>
+C| MIME-Version: 1.0
+C| Content-Type: text/plain; charset=utf-8
+C| 
+C| pmxprobebody75c8a9p2 test message, safe to delete.
+S: A0009 OK [APPENDUID 100058871 2] APPEND
+#    (2.028s)
+C: A0010 APPEND "Folders/pmx-test" (\Seen) {302}
+S: + Ready
+C: <literal, 302 bytes>
+C| From: pmx probe <probe@pmx.invalid>
+C| To: pmx probe <probe@pmx.invalid>
+C| Subject: pmx-probe 75c8a9 P3
+C| Date: Mon, 07 Dec 2026 18:34:37 +0000
+C| Message-ID: <pmx-probe-75c8a9-p3@pmx.invalid>
+C| MIME-Version: 1.0
+C| Content-Type: text/plain; charset=utf-8
+C| 
+C| pmxprobebody75c8a9p3 test message, safe to delete.
+S: A0010 OK [APPENDUID 100058871 3] APPEND
+#    (2.424s)
+C: A0011 EXAMINE "All Mail"
+S: * FLAGS (\Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS (\Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057525]
+S: * OK [UNSEEN <n>]
+S: A0011 OK [READ-ONLY] EXAMINE
+#    (0.077s)
+C: A0012 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH
+S: * <n> EXISTS
+S: * <n> RECENT
+S: A0012 OK command completed in 751325 microsec.
+#    (0.753s)
+C: A0013 EXAMINE "All Mail"
+S: * FLAGS (\Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS (\Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057525]
+S: * OK [UNSEEN <n>]
+S: A0013 OK [READ-ONLY] EXAMINE
+#    (0.066s)
+C: A0014 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH 6349
+S: A0014 OK command completed in 634769 microsec.
+#    (0.635s)
+# LAG P1 visible in All Mail after 4.5s
+C: A0015 EXAMINE "All Mail"
+S: * FLAGS (\Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS (\Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057525]
+S: * OK [UNSEEN <n>]
+S: A0015 OK [READ-ONLY] EXAMINE
+#    (0.029s)
+C: A0016 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p2@pmx.invalid>"
+S: * SEARCH 6350
+S: A0016 OK command completed in 585032 microsec.
+#    (0.586s)
+# LAG P2 visible in All Mail after 0.6s
+C: A0017 EXAMINE "All Mail"
+S: * FLAGS (\Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS (\Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057525]
+S: * OK [UNSEEN <n>]
+S: A0017 OK [READ-ONLY] EXAMINE
+#    (0.031s)
+C: A0018 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p3@pmx.invalid>"
+S: * SEARCH
+S: A0018 OK command completed in 612843 microsec.
+#    (0.613s)
+C: A0019 EXAMINE "All Mail"
+S: * FLAGS (\Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS (\Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057525]
+S: * OK [UNSEEN <n>]
+S: A0019 OK [READ-ONLY] EXAMINE
+#    (0.039s)
+C: A0020 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p3@pmx.invalid>"
+S: * SEARCH
+S: A0020 OK command completed in 507830 microsec.
+#    (0.508s)
+C: A0021 EXAMINE "All Mail"
+S: * FLAGS (\Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS (\Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057525]
+S: * OK [UNSEEN <n>]
+S: A0021 OK [READ-ONLY] EXAMINE
+#    (0.036s)
+C: A0022 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p3@pmx.invalid>"
+S: * SEARCH
+S: A0022 OK command completed in 483985 microsec.
+#    (0.484s)
+C: A0023 EXAMINE "All Mail"
+S: * FLAGS (\Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS (\Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057525]
+S: * OK [UNSEEN <n>]
+S: A0023 OK [READ-ONLY] EXAMINE
+#    (0.056s)
+C: A0024 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p3@pmx.invalid>"
+S: * SEARCH
+S: A0024 OK command completed in 617244 microsec.
+#    (0.618s)
+C: A0025 EXAMINE "All Mail"
+S: * FLAGS (\Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS (\Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057525]
+S: * OK [UNSEEN <n>]
+S: A0025 OK [READ-ONLY] EXAMINE
+#    (0.038s)
+C: A0026 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p3@pmx.invalid>"
+S: * SEARCH
+S: A0026 OK command completed in 594966 microsec.
+#    (0.595s)
+C: A0027 EXAMINE "All Mail"
+S: * FLAGS (\Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS (\Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057525]
+S: * OK [UNSEEN <n>]
+S: A0027 OK [READ-ONLY] EXAMINE
+#    (0.041s)
+C: A0028 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p3@pmx.invalid>"
+S: * SEARCH
+S: A0028 OK command completed in 723375 microsec.
+#    (0.726s)
+C: A0029 EXAMINE "All Mail"
+S: * FLAGS (\Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS (\Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057525]
+S: * OK [UNSEEN <n>]
+S: A0029 OK [READ-ONLY] EXAMINE
+#    (0.063s)
+C: A0030 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p3@pmx.invalid>"
+S: * SEARCH 6415
+S: A0030 OK command completed in 716365 microsec.
+#    (0.717s)
+# LAG P3 visible in All Mail after 22.6s
+# === R3 A: label add = UID COPY from a SELECTed folder into two labels ===
+C: A0031 EXAMINE "Folders/pmx-test"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 3 EXISTS
+S: * 3 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 4]
+S: * OK [UIDVALIDITY 100058871]
+S: A0031 OK [READ-ONLY] EXAMINE
+#    (0.003s)
+C: A0032 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH 1
+S: A0032 OK command completed in 797 microsec.
+#    (0.001s)
+C: A0033 SELECT "Folders/pmx-test"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 3 EXISTS
+S: * 3 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)] Flags permitted
+S: * OK [UIDNEXT 4] Predicted next UID
+S: * OK [UIDVALIDITY 100058871] UIDs valid
+S: A0033 OK [READ-WRITE] SELECT
+#    (0.001s)
+C: A0034 UID COPY 1 "Labels/pmx-test-l1"
+S: A0034 OK [COPYUID 100058873 1 1] command completed in 468147 microsec.
+#    (0.468s)
+C: A0035 EXAMINE "Folders/pmx-test"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 3 EXISTS
+S: * 0 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 4]
+S: * OK [UIDVALIDITY 100058871]
+S: A0035 OK [READ-ONLY] EXAMINE
+#    (0.001s)
+C: A0036 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH 1
+S: A0036 OK command completed in 623 microsec.
+#    (0.001s)
+C: A0037 SELECT "Folders/pmx-test"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 3 EXISTS
+S: * 0 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)] Flags permitted
+S: * OK [UIDNEXT 4] Predicted next UID
+S: * OK [UIDVALIDITY 100058871] UIDs valid
+S: A0037 OK [READ-WRITE] SELECT
+#    (0.001s)
+C: A0038 UID COPY 1 "Labels/pmx-test-l2"
+S: A0038 OK [COPYUID 100058874 1 1] command completed in 484492 microsec.
+#    (0.485s)
+C: A0039 EXAMINE "Folders/pmx-test"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 3 EXISTS
+S: * 0 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 4]
+S: * OK [UIDVALIDITY 100058871]
+S: A0039 OK [READ-ONLY] EXAMINE
+#    (0.003s)
+C: A0040 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH 1
+S: A0040 OK command completed in 587 microsec.
+#    (0.001s)
+C: A0041 UID FETCH 1 (UID FLAGS BODY.PEEK[HEADER.FIELDS (X-Pm-Gluon-Id X-Pm-Internal-Id Message-Id)])
+S: * 1 FETCH (UID 1 FLAGS (\Seen) BODY[HEADER.FIELDS (X-PM-GLUON-ID X-PM-INTERNAL-ID MESSAGE-ID)] {210}
+S: X-Pm-Gluon-Id: 9c24a9cc-4481-4522-ad97-696d8c1658a9
+S: X-Pm-Internal-Id: vjsOkBMH51C43XfA8Cf6JJXcmHLfBK1ajiqHeM_PsJjEco4GcYc44f0cqqrXnU_GyJBs0dAO6HiZ1cdImmxFEQ==
+S: Message-Id: <pmx-probe-75c8a9-p1@pmx.invalid>
+S: 
+S: )
+S: A0041 OK command completed in 908 microsec.
+#    (0.002s)
+C: A0042 EXAMINE "Folders/pmx-test/sub"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 0 EXISTS
+S: * 0 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 1]
+S: * OK [UIDVALIDITY 100058872]
+S: A0042 OK [READ-ONLY] EXAMINE
+#    (0.001s)
+C: A0043 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH
+S: A0043 OK command completed in 110 microsec.
+#    (0.000s)
+C: A0044 EXAMINE "Labels/pmx-test-l1"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 1 EXISTS
+S: * 1 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 2]
+S: * OK [UIDVALIDITY 100058873]
+S: A0044 OK [READ-ONLY] EXAMINE
+#    (0.001s)
+C: A0045 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH 1
+S: A0045 OK command completed in 257 microsec.
+#    (0.000s)
+C: A0046 UID FETCH 1 (UID FLAGS BODY.PEEK[HEADER.FIELDS (X-Pm-Gluon-Id X-Pm-Internal-Id Message-Id)])
+S: * 1 FETCH (UID 1 FLAGS (\Recent \Seen) BODY[HEADER.FIELDS (X-PM-GLUON-ID X-PM-INTERNAL-ID MESSAGE-ID)] {210}
+S: X-Pm-Gluon-Id: 9c24a9cc-4481-4522-ad97-696d8c1658a9
+S: X-Pm-Internal-Id: vjsOkBMH51C43XfA8Cf6JJXcmHLfBK1ajiqHeM_PsJjEco4GcYc44f0cqqrXnU_GyJBs0dAO6HiZ1cdImmxFEQ==
+S: Message-Id: <pmx-probe-75c8a9-p1@pmx.invalid>
+S: 
+S: )
+S: A0046 OK command completed in 292 microsec.
+#    (0.000s)
+C: A0047 EXAMINE "Labels/pmx-test-l2"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 1 EXISTS
+S: * 1 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 2]
+S: * OK [UIDVALIDITY 100058874]
+S: A0047 OK [READ-ONLY] EXAMINE
+#    (0.001s)
+C: A0048 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH 1
+S: A0048 OK command completed in 269 microsec.
+#    (0.000s)
+C: A0049 UID FETCH 1 (UID FLAGS BODY.PEEK[HEADER.FIELDS (X-Pm-Gluon-Id X-Pm-Internal-Id Message-Id)])
+S: * 1 FETCH (UID 1 FLAGS (\Recent \Seen) BODY[HEADER.FIELDS (X-PM-GLUON-ID X-PM-INTERNAL-ID MESSAGE-ID)] {210}
+S: X-Pm-Gluon-Id: 9c24a9cc-4481-4522-ad97-696d8c1658a9
+S: X-Pm-Internal-Id: vjsOkBMH51C43XfA8Cf6JJXcmHLfBK1ajiqHeM_PsJjEco4GcYc44f0cqqrXnU_GyJBs0dAO6HiZ1cdImmxFEQ==
+S: Message-Id: <pmx-probe-75c8a9-p1@pmx.invalid>
+S: 
+S: )
+S: A0049 OK command completed in 517 microsec.
+#    (0.001s)
+C: A0050 EXAMINE "All Mail"
+S: * FLAGS (\Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS (\Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057525]
+S: * OK [UNSEEN <n>]
+S: A0050 OK [READ-ONLY] EXAMINE
+#    (0.083s)
+C: A0051 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH 6349
+S: A0051 OK command completed in 581421 microsec.
+#    (0.582s)
+C: A0052 UID FETCH 6349 (UID FLAGS BODY.PEEK[HEADER.FIELDS (X-Pm-Gluon-Id X-Pm-Internal-Id Message-Id)])
+S: * <n> FETCH (UID 6349 FLAGS (\Seen) BODY[HEADER.FIELDS (X-PM-GLUON-ID X-PM-INTERNAL-ID MESSAGE-ID)] {210}
+S: X-Pm-Gluon-Id: 9c24a9cc-4481-4522-ad97-696d8c1658a9
+S: X-Pm-Internal-Id: vjsOkBMH51C43XfA8Cf6JJXcmHLfBK1ajiqHeM_PsJjEco4GcYc44f0cqqrXnU_GyJBs0dAO6HiZ1cdImmxFEQ==
+S: Message-Id: <pmx-probe-75c8a9-p1@pmx.invalid>
+S: 
+S: )
+S: A0052 OK command completed in 306 microsec.
+#    (0.000s)
+C: A0053 EXAMINE "Trash"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057526]
+S: A0053 OK [READ-ONLY] EXAMINE
+#    (0.017s)
+C: A0054 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH
+S: A0054 OK command completed in 128303 microsec.
+#    (0.129s)
+C: A0055 EXAMINE "Spam"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057520]
+S: * OK [UNSEEN <n>]
+S: A0055 OK [READ-ONLY] EXAMINE
+#    (0.001s)
+C: A0056 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH
+S: A0056 OK command completed in 5184 microsec.
+#    (0.005s)
+# SNAPSHOT [P1 labelled l1+l2 (5s)] P1
+#     Folders/pmx-test: uid=1 flags=(\Seen) X-Pm-Gluon-Id=9c24a9cc-4481-4522-ad97-696d8c1658a9 X-Pm-Internal-Id=vjsOkBMH51C43XfA8Cf6JJXcmHLfBK1ajiqHeM_PsJjEco4GcYc44f0cqqrXnU_GyJBs0dAO6HiZ1cdImmxFEQ==
+#     Folders/pmx-test/sub: absent
+#     Labels/pmx-test-l1: uid=1 flags=(\Recent \Seen) X-Pm-Gluon-Id=9c24a9cc-4481-4522-ad97-696d8c1658a9 X-Pm-Internal-Id=vjsOkBMH51C43XfA8Cf6JJXcmHLfBK1ajiqHeM_PsJjEco4GcYc44f0cqqrXnU_GyJBs0dAO6HiZ1cdImmxFEQ==
+#     Labels/pmx-test-l2: uid=1 flags=(\Recent \Seen) X-Pm-Gluon-Id=9c24a9cc-4481-4522-ad97-696d8c1658a9 X-Pm-Internal-Id=vjsOkBMH51C43XfA8Cf6JJXcmHLfBK1ajiqHeM_PsJjEco4GcYc44f0cqqrXnU_GyJBs0dAO6HiZ1cdImmxFEQ==
+#     All Mail: uid=6349 flags=(\Seen) X-Pm-Gluon-Id=9c24a9cc-4481-4522-ad97-696d8c1658a9 X-Pm-Internal-Id=vjsOkBMH51C43XfA8Cf6JJXcmHLfBK1ajiqHeM_PsJjEco4GcYc44f0cqqrXnU_GyJBs0dAO6HiZ1cdImmxFEQ==
+#     Trash: absent
+#     Spam: absent
+# === R3 B: star in folder; visible in Starred, All Mail, label mailbox? ===
+C: A0057 EXAMINE "Folders/pmx-test"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 3 EXISTS
+S: * 0 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 4]
+S: * OK [UIDVALIDITY 100058871]
+S: A0057 OK [READ-ONLY] EXAMINE
+#    (0.001s)
+C: A0058 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH 1
+S: A0058 OK command completed in 164 microsec.
+#    (0.000s)
+C: A0059 SELECT "Folders/pmx-test"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 3 EXISTS
+S: * 0 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)] Flags permitted
+S: * OK [UIDNEXT 4] Predicted next UID
+S: * OK [UIDVALIDITY 100058871] UIDs valid
+S: A0059 OK [READ-WRITE] SELECT
+#    (0.000s)
+C: A0060 UID STORE 1 +FLAGS (\Flagged)
+S: * 1 FETCH (FLAGS (\Flagged \Seen) UID 1)
+S: A0060 OK command completed in 446201 microsec.
+#    (0.446s)
+C: A0061 EXAMINE "Folders/pmx-test"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 3 EXISTS
+S: * 0 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 4]
+S: * OK [UIDVALIDITY 100058871]
+S: A0061 OK [READ-ONLY] EXAMINE
+#    (0.003s)
+C: A0062 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH 1
+S: A0062 OK command completed in 1443 microsec.
+#    (0.003s)
+C: A0063 UID FETCH 1 (UID FLAGS BODY.PEEK[HEADER.FIELDS (X-Pm-Gluon-Id X-Pm-Internal-Id Message-Id)])
+S: * 1 FETCH (UID 1 FLAGS (\Flagged \Seen) BODY[HEADER.FIELDS (X-PM-GLUON-ID X-PM-INTERNAL-ID MESSAGE-ID)] {210}
+S: X-Pm-Gluon-Id: 9c24a9cc-4481-4522-ad97-696d8c1658a9
+S: X-Pm-Internal-Id: vjsOkBMH51C43XfA8Cf6JJXcmHLfBK1ajiqHeM_PsJjEco4GcYc44f0cqqrXnU_GyJBs0dAO6HiZ1cdImmxFEQ==
+S: Message-Id: <pmx-probe-75c8a9-p1@pmx.invalid>
+S: 
+S: )
+S: A0063 OK command completed in 789 microsec.
+#    (0.001s)
+C: A0064 EXAMINE "Folders/pmx-test/sub"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 0 EXISTS
+S: * 0 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 1]
+S: * OK [UIDVALIDITY 100058872]
+S: A0064 OK [READ-ONLY] EXAMINE
+#    (0.001s)
+C: A0065 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH
+S: A0065 OK command completed in 82 microsec.
+#    (0.000s)
+C: A0066 EXAMINE "Labels/pmx-test-l1"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 1 EXISTS
+S: * 1 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 2]
+S: * OK [UIDVALIDITY 100058873]
+S: A0066 OK [READ-ONLY] EXAMINE
+#    (0.001s)
+C: A0067 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH 1
+S: A0067 OK command completed in 276 microsec.
+#    (0.000s)
+C: A0068 UID FETCH 1 (UID FLAGS BODY.PEEK[HEADER.FIELDS (X-Pm-Gluon-Id X-Pm-Internal-Id Message-Id)])
+S: * 1 FETCH (UID 1 FLAGS (\Flagged \Recent \Seen) BODY[HEADER.FIELDS (X-PM-GLUON-ID X-PM-INTERNAL-ID MESSAGE-ID)] {210}
+S: X-Pm-Gluon-Id: 9c24a9cc-4481-4522-ad97-696d8c1658a9
+S: X-Pm-Internal-Id: vjsOkBMH51C43XfA8Cf6JJXcmHLfBK1ajiqHeM_PsJjEco4GcYc44f0cqqrXnU_GyJBs0dAO6HiZ1cdImmxFEQ==
+S: Message-Id: <pmx-probe-75c8a9-p1@pmx.invalid>
+S: 
+S: )
+S: A0068 OK command completed in 374 microsec.
+#    (0.001s)
+C: A0069 EXAMINE "Labels/pmx-test-l2"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 1 EXISTS
+S: * 1 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 2]
+S: * OK [UIDVALIDITY 100058874]
+S: A0069 OK [READ-ONLY] EXAMINE
+#    (0.001s)
+C: A0070 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH 1
+S: A0070 OK command completed in 232 microsec.
+#    (0.000s)
+C: A0071 UID FETCH 1 (UID FLAGS BODY.PEEK[HEADER.FIELDS (X-Pm-Gluon-Id X-Pm-Internal-Id Message-Id)])
+S: * 1 FETCH (UID 1 FLAGS (\Flagged \Recent \Seen) BODY[HEADER.FIELDS (X-PM-GLUON-ID X-PM-INTERNAL-ID MESSAGE-ID)] {210}
+S: X-Pm-Gluon-Id: 9c24a9cc-4481-4522-ad97-696d8c1658a9
+S: X-Pm-Internal-Id: vjsOkBMH51C43XfA8Cf6JJXcmHLfBK1ajiqHeM_PsJjEco4GcYc44f0cqqrXnU_GyJBs0dAO6HiZ1cdImmxFEQ==
+S: Message-Id: <pmx-probe-75c8a9-p1@pmx.invalid>
+S: 
+S: )
+S: A0071 OK command completed in 398 microsec.
+#    (0.001s)
+C: A0072 EXAMINE "All Mail"
+S: * FLAGS (\Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS (\Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057525]
+S: * OK [UNSEEN <n>]
+S: A0072 OK [READ-ONLY] EXAMINE
+#    (0.054s)
+C: A0073 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH 6349
+S: A0073 OK command completed in 886568 microsec.
+#    (0.887s)
+C: A0074 UID FETCH 6349 (UID FLAGS BODY.PEEK[HEADER.FIELDS (X-Pm-Gluon-Id X-Pm-Internal-Id Message-Id)])
+S: * <n> FETCH (UID 6349 FLAGS (\Flagged \Seen) BODY[HEADER.FIELDS (X-PM-GLUON-ID X-PM-INTERNAL-ID MESSAGE-ID)] {210}
+S: X-Pm-Gluon-Id: 9c24a9cc-4481-4522-ad97-696d8c1658a9
+S: X-Pm-Internal-Id: vjsOkBMH51C43XfA8Cf6JJXcmHLfBK1ajiqHeM_PsJjEco4GcYc44f0cqqrXnU_GyJBs0dAO6HiZ1cdImmxFEQ==
+S: Message-Id: <pmx-probe-75c8a9-p1@pmx.invalid>
+S: 
+S: )
+S: A0074 OK command completed in 218 microsec.
+#    (0.000s)
+C: A0075 EXAMINE "Trash"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057526]
+S: A0075 OK [READ-ONLY] EXAMINE
+#    (0.018s)
+C: A0076 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH
+S: A0076 OK command completed in 171251 microsec.
+#    (0.172s)
+C: A0077 EXAMINE "Spam"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057520]
+S: * OK [UNSEEN <n>]
+S: A0077 OK [READ-ONLY] EXAMINE
+#    (0.002s)
+C: A0078 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH
+S: A0078 OK command completed in 8809 microsec.
+#    (0.009s)
+C: A0079 EXAMINE "Starred"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057521]
+S: A0079 OK [READ-ONLY] EXAMINE
+#    (0.002s)
+C: A0080 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH
+S: A0080 OK command completed in 9607 microsec.
+#    (0.010s)
+# SNAPSHOT [P1 starred (10s)] P1
+#     Folders/pmx-test: uid=1 flags=(\Flagged \Seen) X-Pm-Gluon-Id=9c24a9cc-4481-4522-ad97-696d8c1658a9 X-Pm-Internal-Id=vjsOkBMH51C43XfA8Cf6JJXcmHLfBK1ajiqHeM_PsJjEco4GcYc44f0cqqrXnU_GyJBs0dAO6HiZ1cdImmxFEQ==
+#     Folders/pmx-test/sub: absent
+#     Labels/pmx-test-l1: uid=1 flags=(\Flagged \Recent \Seen) X-Pm-Gluon-Id=9c24a9cc-4481-4522-ad97-696d8c1658a9 X-Pm-Internal-Id=vjsOkBMH51C43XfA8Cf6JJXcmHLfBK1ajiqHeM_PsJjEco4GcYc44f0cqqrXnU_GyJBs0dAO6HiZ1cdImmxFEQ==
+#     Labels/pmx-test-l2: uid=1 flags=(\Flagged \Recent \Seen) X-Pm-Gluon-Id=9c24a9cc-4481-4522-ad97-696d8c1658a9 X-Pm-Internal-Id=vjsOkBMH51C43XfA8Cf6JJXcmHLfBK1ajiqHeM_PsJjEco4GcYc44f0cqqrXnU_GyJBs0dAO6HiZ1cdImmxFEQ==
+#     All Mail: uid=6349 flags=(\Flagged \Seen) X-Pm-Gluon-Id=9c24a9cc-4481-4522-ad97-696d8c1658a9 X-Pm-Internal-Id=vjsOkBMH51C43XfA8Cf6JJXcmHLfBK1ajiqHeM_PsJjEco4GcYc44f0cqqrXnU_GyJBs0dAO6HiZ1cdImmxFEQ==
+#     Trash: absent
+#     Spam: absent
+#     Starred: absent
+C: A0081 SELECT "Folders/pmx-test"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 3 EXISTS
+S: * 0 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)] Flags permitted
+S: * OK [UIDNEXT 4] Predicted next UID
+S: * OK [UIDVALIDITY 100058871] UIDs valid
+S: A0081 OK [READ-WRITE] SELECT
+#    (0.001s)
+C: A0082 UID STORE 1 -FLAGS (\Flagged)
+S: * 1 FETCH (FLAGS (\Seen) UID 1)
+S: A0082 OK command completed in 575893 microsec.
+#    (0.576s)
+# === R3 C (item 1, Labels/*): \Deleted + UID EXPUNGE in Labels/pmx-test-l1 ===
+C: A0083 EXAMINE "Labels/pmx-test-l1"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 1 EXISTS
+S: * 1 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 2]
+S: * OK [UIDVALIDITY 100058873]
+S: A0083 OK [READ-ONLY] EXAMINE
+#    (0.006s)
+C: A0084 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH 1
+S: A0084 OK command completed in 262 microsec.
+#    (0.001s)
+C: A0085 SELECT "Labels/pmx-test-l1"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 1 EXISTS
+S: * 1 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)] Flags permitted
+S: * OK [UIDNEXT 2] Predicted next UID
+S: * OK [UIDVALIDITY 100058873] UIDs valid
+S: A0085 OK [READ-WRITE] SELECT
+#    (0.001s)
+C: A0086 UID STORE 1 +FLAGS (\Deleted)
+S: * 1 FETCH (FLAGS (\Deleted \Flagged \Recent \Seen) UID 1)
+S: A0086 OK command completed in 667 microsec.
+#    (0.001s)
+C: A0087 UID EXPUNGE 1
+S: * 1 EXPUNGE
+S: A0087 OK EXPUNGE
+#    (0.538s)
+C: A0088 EXAMINE "Folders/pmx-test"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 3 EXISTS
+S: * 0 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 4]
+S: * OK [UIDVALIDITY 100058871]
+S: A0088 OK [READ-ONLY] EXAMINE
+#    (0.001s)
+C: A0089 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH 1
+S: A0089 OK command completed in 581 microsec.
+#    (0.001s)
+C: A0090 UID FETCH 1 (UID FLAGS BODY.PEEK[HEADER.FIELDS (X-Pm-Gluon-Id X-Pm-Internal-Id Message-Id)])
+S: * 1 FETCH (UID 1 FLAGS (\Flagged \Seen) BODY[HEADER.FIELDS (X-PM-GLUON-ID X-PM-INTERNAL-ID MESSAGE-ID)] {210}
+S: X-Pm-Gluon-Id: 9c24a9cc-4481-4522-ad97-696d8c1658a9
+S: X-Pm-Internal-Id: vjsOkBMH51C43XfA8Cf6JJXcmHLfBK1ajiqHeM_PsJjEco4GcYc44f0cqqrXnU_GyJBs0dAO6HiZ1cdImmxFEQ==
+S: Message-Id: <pmx-probe-75c8a9-p1@pmx.invalid>
+S: 
+S: )
+S: A0090 OK command completed in 456 microsec.
+#    (0.001s)
+C: A0091 EXAMINE "Folders/pmx-test/sub"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 0 EXISTS
+S: * 0 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 1]
+S: * OK [UIDVALIDITY 100058872]
+S: A0091 OK [READ-ONLY] EXAMINE
+#    (0.001s)
+C: A0092 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH
+S: A0092 OK command completed in 118 microsec.
+#    (0.000s)
+C: A0093 EXAMINE "Labels/pmx-test-l1"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 0 EXISTS
+S: * 0 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 2]
+S: * OK [UIDVALIDITY 100058873]
+S: A0093 OK [READ-ONLY] EXAMINE
+#    (0.001s)
+C: A0094 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH
+S: A0094 OK command completed in 107 microsec.
+#    (0.000s)
+C: A0095 EXAMINE "Labels/pmx-test-l2"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 1 EXISTS
+S: * 1 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 2]
+S: * OK [UIDVALIDITY 100058874]
+S: A0095 OK [READ-ONLY] EXAMINE
+#    (0.001s)
+C: A0096 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH 1
+S: A0096 OK command completed in 321 microsec.
+#    (0.001s)
+C: A0097 UID FETCH 1 (UID FLAGS BODY.PEEK[HEADER.FIELDS (X-Pm-Gluon-Id X-Pm-Internal-Id Message-Id)])
+S: * 1 FETCH (UID 1 FLAGS (\Flagged \Recent \Seen) BODY[HEADER.FIELDS (X-PM-GLUON-ID X-PM-INTERNAL-ID MESSAGE-ID)] {210}
+S: X-Pm-Gluon-Id: 9c24a9cc-4481-4522-ad97-696d8c1658a9
+S: X-Pm-Internal-Id: vjsOkBMH51C43XfA8Cf6JJXcmHLfBK1ajiqHeM_PsJjEco4GcYc44f0cqqrXnU_GyJBs0dAO6HiZ1cdImmxFEQ==
+S: Message-Id: <pmx-probe-75c8a9-p1@pmx.invalid>
+S: 
+S: )
+S: A0097 OK command completed in 366 microsec.
+#    (0.001s)
+C: A0098 EXAMINE "All Mail"
+S: * FLAGS (\Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS (\Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057525]
+S: * OK [UNSEEN <n>]
+S: A0098 OK [READ-ONLY] EXAMINE
+#    (0.041s)
+C: A0099 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH 6349
+S: A0099 OK command completed in 526757 microsec.
+#    (0.527s)
+C: A0100 UID FETCH 6349 (UID FLAGS BODY.PEEK[HEADER.FIELDS (X-Pm-Gluon-Id X-Pm-Internal-Id Message-Id)])
+S: * <n> FETCH (UID 6349 FLAGS (\Flagged \Seen) BODY[HEADER.FIELDS (X-PM-GLUON-ID X-PM-INTERNAL-ID MESSAGE-ID)] {210}
+S: X-Pm-Gluon-Id: 9c24a9cc-4481-4522-ad97-696d8c1658a9
+S: X-Pm-Internal-Id: vjsOkBMH51C43XfA8Cf6JJXcmHLfBK1ajiqHeM_PsJjEco4GcYc44f0cqqrXnU_GyJBs0dAO6HiZ1cdImmxFEQ==
+S: Message-Id: <pmx-probe-75c8a9-p1@pmx.invalid>
+S: 
+S: )
+S: A0100 OK command completed in 290 microsec.
+#    (0.000s)
+C: A0101 EXAMINE "Trash"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057526]
+S: A0101 OK [READ-ONLY] EXAMINE
+#    (0.011s)
+C: A0102 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH
+S: A0102 OK command completed in 135438 microsec.
+#    (0.136s)
+C: A0103 EXAMINE "Spam"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057520]
+S: * OK [UNSEEN <n>]
+S: A0103 OK [READ-ONLY] EXAMINE
+#    (0.001s)
+C: A0104 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH
+S: A0104 OK command completed in 6086 microsec.
+#    (0.006s)
+# SNAPSHOT [P1 right after expunge from l1] P1
+#     Folders/pmx-test: uid=1 flags=(\Flagged \Seen) X-Pm-Gluon-Id=9c24a9cc-4481-4522-ad97-696d8c1658a9 X-Pm-Internal-Id=vjsOkBMH51C43XfA8Cf6JJXcmHLfBK1ajiqHeM_PsJjEco4GcYc44f0cqqrXnU_GyJBs0dAO6HiZ1cdImmxFEQ==
+#     Folders/pmx-test/sub: absent
+#     Labels/pmx-test-l1: absent
+#     Labels/pmx-test-l2: uid=1 flags=(\Flagged \Recent \Seen) X-Pm-Gluon-Id=9c24a9cc-4481-4522-ad97-696d8c1658a9 X-Pm-Internal-Id=vjsOkBMH51C43XfA8Cf6JJXcmHLfBK1ajiqHeM_PsJjEco4GcYc44f0cqqrXnU_GyJBs0dAO6HiZ1cdImmxFEQ==
+#     All Mail: uid=6349 flags=(\Flagged \Seen) X-Pm-Gluon-Id=9c24a9cc-4481-4522-ad97-696d8c1658a9 X-Pm-Internal-Id=vjsOkBMH51C43XfA8Cf6JJXcmHLfBK1ajiqHeM_PsJjEco4GcYc44f0cqqrXnU_GyJBs0dAO6HiZ1cdImmxFEQ==
+#     Trash: absent
+#     Spam: absent
+C: A0105 EXAMINE "Folders/pmx-test"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 3 EXISTS
+S: * 0 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 4]
+S: * OK [UIDVALIDITY 100058871]
+S: A0105 OK [READ-ONLY] EXAMINE
+#    (0.004s)
+C: A0106 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH 1
+S: A0106 OK command completed in 653 microsec.
+#    (0.001s)
+C: A0107 UID FETCH 1 (UID FLAGS BODY.PEEK[HEADER.FIELDS (X-Pm-Gluon-Id X-Pm-Internal-Id Message-Id)])
+S: * 1 FETCH (UID 1 FLAGS (\Flagged \Seen) BODY[HEADER.FIELDS (X-PM-GLUON-ID X-PM-INTERNAL-ID MESSAGE-ID)] {210}
+S: X-Pm-Gluon-Id: 9c24a9cc-4481-4522-ad97-696d8c1658a9
+S: X-Pm-Internal-Id: vjsOkBMH51C43XfA8Cf6JJXcmHLfBK1ajiqHeM_PsJjEco4GcYc44f0cqqrXnU_GyJBs0dAO6HiZ1cdImmxFEQ==
+S: Message-Id: <pmx-probe-75c8a9-p1@pmx.invalid>
+S: 
+S: )
+S: A0107 OK command completed in 831 microsec.
+#    (0.001s)
+C: A0108 EXAMINE "Folders/pmx-test/sub"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 0 EXISTS
+S: * 0 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 1]
+S: * OK [UIDVALIDITY 100058872]
+S: A0108 OK [READ-ONLY] EXAMINE
+#    (0.000s)
+C: A0109 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH
+S: A0109 OK command completed in 63 microsec.
+#    (0.000s)
+C: A0110 EXAMINE "Labels/pmx-test-l1"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 0 EXISTS
+S: * 0 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 2]
+S: * OK [UIDVALIDITY 100058873]
+S: A0110 OK [READ-ONLY] EXAMINE
+#    (0.001s)
+C: A0111 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH
+S: A0111 OK command completed in 63 microsec.
+#    (0.000s)
+C: A0112 EXAMINE "Labels/pmx-test-l2"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 1 EXISTS
+S: * 1 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 2]
+S: * OK [UIDVALIDITY 100058874]
+S: A0112 OK [READ-ONLY] EXAMINE
+#    (0.000s)
+C: A0113 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH 1
+S: A0113 OK command completed in 246 microsec.
+#    (0.000s)
+C: A0114 UID FETCH 1 (UID FLAGS BODY.PEEK[HEADER.FIELDS (X-Pm-Gluon-Id X-Pm-Internal-Id Message-Id)])
+S: * 1 FETCH (UID 1 FLAGS (\Flagged \Recent \Seen) BODY[HEADER.FIELDS (X-PM-GLUON-ID X-PM-INTERNAL-ID MESSAGE-ID)] {210}
+S: X-Pm-Gluon-Id: 9c24a9cc-4481-4522-ad97-696d8c1658a9
+S: X-Pm-Internal-Id: vjsOkBMH51C43XfA8Cf6JJXcmHLfBK1ajiqHeM_PsJjEco4GcYc44f0cqqrXnU_GyJBs0dAO6HiZ1cdImmxFEQ==
+S: Message-Id: <pmx-probe-75c8a9-p1@pmx.invalid>
+S: 
+S: )
+S: A0114 OK command completed in 339 microsec.
+#    (0.000s)
+C: A0115 EXAMINE "All Mail"
+S: * FLAGS (\Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS (\Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057525]
+S: * OK [UNSEEN <n>]
+S: A0115 OK [READ-ONLY] EXAMINE
+#    (0.059s)
+C: A0116 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH 6349
+S: A0116 OK command completed in 707732 microsec.
+#    (0.713s)
+C: A0117 UID FETCH 6349 (UID FLAGS BODY.PEEK[HEADER.FIELDS (X-Pm-Gluon-Id X-Pm-Internal-Id Message-Id)])
+S: * <n> FETCH (UID 6349 FLAGS (\Flagged \Seen) BODY[HEADER.FIELDS (X-PM-GLUON-ID X-PM-INTERNAL-ID MESSAGE-ID)] {210}
+S: X-Pm-Gluon-Id: 9c24a9cc-4481-4522-ad97-696d8c1658a9
+S: X-Pm-Internal-Id: vjsOkBMH51C43XfA8Cf6JJXcmHLfBK1ajiqHeM_PsJjEco4GcYc44f0cqqrXnU_GyJBs0dAO6HiZ1cdImmxFEQ==
+S: Message-Id: <pmx-probe-75c8a9-p1@pmx.invalid>
+S: 
+S: )
+S: A0117 OK command completed in 980 microsec.
+#    (0.002s)
+C: A0118 EXAMINE "Trash"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057526]
+S: A0118 OK [READ-ONLY] EXAMINE
+#    (0.018s)
+C: A0119 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH
+S: A0119 OK command completed in 138290 microsec.
+#    (0.139s)
+C: A0120 EXAMINE "Spam"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057520]
+S: * OK [UNSEEN <n>]
+S: A0120 OK [READ-ONLY] EXAMINE
+#    (0.001s)
+C: A0121 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH
+S: A0121 OK command completed in 7187 microsec.
+#    (0.007s)
+# SNAPSHOT [P1 15s after expunge from l1] P1
+#     Folders/pmx-test: uid=1 flags=(\Flagged \Seen) X-Pm-Gluon-Id=9c24a9cc-4481-4522-ad97-696d8c1658a9 X-Pm-Internal-Id=vjsOkBMH51C43XfA8Cf6JJXcmHLfBK1ajiqHeM_PsJjEco4GcYc44f0cqqrXnU_GyJBs0dAO6HiZ1cdImmxFEQ==
+#     Folders/pmx-test/sub: absent
+#     Labels/pmx-test-l1: absent
+#     Labels/pmx-test-l2: uid=1 flags=(\Flagged \Recent \Seen) X-Pm-Gluon-Id=9c24a9cc-4481-4522-ad97-696d8c1658a9 X-Pm-Internal-Id=vjsOkBMH51C43XfA8Cf6JJXcmHLfBK1ajiqHeM_PsJjEco4GcYc44f0cqqrXnU_GyJBs0dAO6HiZ1cdImmxFEQ==
+#     All Mail: uid=6349 flags=(\Flagged \Seen) X-Pm-Gluon-Id=9c24a9cc-4481-4522-ad97-696d8c1658a9 X-Pm-Internal-Id=vjsOkBMH51C43XfA8Cf6JJXcmHLfBK1ajiqHeM_PsJjEco4GcYc44f0cqqrXnU_GyJBs0dAO6HiZ1cdImmxFEQ==
+#     Trash: absent
+#     Spam: absent
+# === R3 D: UID MOVE out of label mailbox Labels/pmx-test-l2 into Folders/pmx-test/sub ===
+C: A0122 EXAMINE "Labels/pmx-test-l2"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 1 EXISTS
+S: * 1 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 2]
+S: * OK [UIDVALIDITY 100058874]
+S: A0122 OK [READ-ONLY] EXAMINE
+#    (0.001s)
+C: A0123 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH 1
+S: A0123 OK command completed in 122 microsec.
+#    (0.000s)
+C: A0124 SELECT "Labels/pmx-test-l2"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 1 EXISTS
+S: * 1 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)] Flags permitted
+S: * OK [UIDNEXT 2] Predicted next UID
+S: * OK [UIDVALIDITY 100058874] UIDs valid
+S: A0124 OK [READ-WRITE] SELECT
+#    (0.001s)
+C: A0125 UID MOVE 1 "Folders/pmx-test/sub"
+S: * OK [COPYUID 100058872 1 1]
+S: * 1 EXPUNGE
+S: A0125 OK command completed in 1002114 microsec.
+#    (1.002s)
+C: A0126 EXAMINE "Folders/pmx-test"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 3 EXISTS
+S: * 0 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 4]
+S: * OK [UIDVALIDITY 100058871]
+S: A0126 OK [READ-ONLY] EXAMINE
+#    (0.002s)
+C: A0127 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH 1
+S: A0127 OK command completed in 1139 microsec.
+#    (0.002s)
+C: A0128 UID FETCH 1 (UID FLAGS BODY.PEEK[HEADER.FIELDS (X-Pm-Gluon-Id X-Pm-Internal-Id Message-Id)])
+S: * 1 FETCH (UID 1 FLAGS (\Flagged \Seen) BODY[HEADER.FIELDS (X-PM-GLUON-ID X-PM-INTERNAL-ID MESSAGE-ID)] {210}
+S: X-Pm-Gluon-Id: 9c24a9cc-4481-4522-ad97-696d8c1658a9
+S: X-Pm-Internal-Id: vjsOkBMH51C43XfA8Cf6JJXcmHLfBK1ajiqHeM_PsJjEco4GcYc44f0cqqrXnU_GyJBs0dAO6HiZ1cdImmxFEQ==
+S: Message-Id: <pmx-probe-75c8a9-p1@pmx.invalid>
+S: 
+S: )
+S: A0128 OK command completed in 738 microsec.
+#    (0.001s)
+C: A0129 EXAMINE "Folders/pmx-test/sub"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 1 EXISTS
+S: * 1 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 2]
+S: * OK [UIDVALIDITY 100058872]
+S: A0129 OK [READ-ONLY] EXAMINE
+#    (0.001s)
+C: A0130 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH 1
+S: A0130 OK command completed in 328 microsec.
+#    (0.001s)
+C: A0131 UID FETCH 1 (UID FLAGS BODY.PEEK[HEADER.FIELDS (X-Pm-Gluon-Id X-Pm-Internal-Id Message-Id)])
+S: * 1 FETCH (UID 1 FLAGS (\Flagged \Recent \Seen) BODY[HEADER.FIELDS (X-PM-GLUON-ID X-PM-INTERNAL-ID MESSAGE-ID)] {210}
+S: X-Pm-Gluon-Id: 9c24a9cc-4481-4522-ad97-696d8c1658a9
+S: X-Pm-Internal-Id: vjsOkBMH51C43XfA8Cf6JJXcmHLfBK1ajiqHeM_PsJjEco4GcYc44f0cqqrXnU_GyJBs0dAO6HiZ1cdImmxFEQ==
+S: Message-Id: <pmx-probe-75c8a9-p1@pmx.invalid>
+S: 
+S: )
+S: A0131 OK command completed in 490 microsec.
+#    (0.001s)
+C: A0132 EXAMINE "Labels/pmx-test-l1"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 0 EXISTS
+S: * 0 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 2]
+S: * OK [UIDVALIDITY 100058873]
+S: A0132 OK [READ-ONLY] EXAMINE
+#    (0.001s)
+C: A0133 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH
+S: A0133 OK command completed in 202 microsec.
+#    (0.000s)
+C: A0134 EXAMINE "Labels/pmx-test-l2"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 0 EXISTS
+S: * 0 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 2]
+S: * OK [UIDVALIDITY 100058874]
+S: A0134 OK [READ-ONLY] EXAMINE
+#    (0.001s)
+C: A0135 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH
+S: A0135 OK command completed in 87 microsec.
+#    (0.000s)
+C: A0136 EXAMINE "All Mail"
+S: * FLAGS (\Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS (\Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057525]
+S: * OK [UNSEEN <n>]
+S: A0136 OK [READ-ONLY] EXAMINE
+#    (0.054s)
+C: A0137 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH 6349
+S: A0137 OK command completed in 406977 microsec.
+#    (0.407s)
+C: A0138 UID FETCH 6349 (UID FLAGS BODY.PEEK[HEADER.FIELDS (X-Pm-Gluon-Id X-Pm-Internal-Id Message-Id)])
+S: * <n> FETCH (UID 6349 FLAGS (\Flagged \Seen) BODY[HEADER.FIELDS (X-PM-GLUON-ID X-PM-INTERNAL-ID MESSAGE-ID)] {210}
+S: X-Pm-Gluon-Id: 9c24a9cc-4481-4522-ad97-696d8c1658a9
+S: X-Pm-Internal-Id: vjsOkBMH51C43XfA8Cf6JJXcmHLfBK1ajiqHeM_PsJjEco4GcYc44f0cqqrXnU_GyJBs0dAO6HiZ1cdImmxFEQ==
+S: Message-Id: <pmx-probe-75c8a9-p1@pmx.invalid>
+S: 
+S: )
+S: * <n> FETCH (FLAGS (\Seen))
+S: A0138 OK command completed in 193 microsec.
+#    (0.000s)
+C: A0139 EXAMINE "Trash"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057526]
+S: A0139 OK [READ-ONLY] EXAMINE
+#    (0.014s)
+C: A0140 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH
+S: A0140 OK command completed in 76557 microsec.
+#    (0.077s)
+C: A0141 EXAMINE "Spam"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057520]
+S: * OK [UNSEEN <n>]
+S: A0141 OK [READ-ONLY] EXAMINE
+#    (0.001s)
+C: A0142 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH
+S: A0142 OK command completed in 3160 microsec.
+#    (0.003s)
+# SNAPSHOT [P1 after MOVE l2 -> sub (3s)] P1
+#     Folders/pmx-test: uid=1 flags=(\Flagged \Seen) X-Pm-Gluon-Id=9c24a9cc-4481-4522-ad97-696d8c1658a9 X-Pm-Internal-Id=vjsOkBMH51C43XfA8Cf6JJXcmHLfBK1ajiqHeM_PsJjEco4GcYc44f0cqqrXnU_GyJBs0dAO6HiZ1cdImmxFEQ==
+#     Folders/pmx-test/sub: uid=1 flags=(\Flagged \Recent \Seen) X-Pm-Gluon-Id=9c24a9cc-4481-4522-ad97-696d8c1658a9 X-Pm-Internal-Id=vjsOkBMH51C43XfA8Cf6JJXcmHLfBK1ajiqHeM_PsJjEco4GcYc44f0cqqrXnU_GyJBs0dAO6HiZ1cdImmxFEQ==
+#     Labels/pmx-test-l1: absent
+#     Labels/pmx-test-l2: absent
+#     All Mail: uid=6349 flags=(\Flagged \Seen) X-Pm-Gluon-Id=9c24a9cc-4481-4522-ad97-696d8c1658a9 X-Pm-Internal-Id=vjsOkBMH51C43XfA8Cf6JJXcmHLfBK1ajiqHeM_PsJjEco4GcYc44f0cqqrXnU_GyJBs0dAO6HiZ1cdImmxFEQ==
+#     Trash: absent
+#     Spam: absent
+C: A0143 EXAMINE "Folders/pmx-test"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 2 EXISTS
+S: * 0 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 4]
+S: * OK [UIDVALIDITY 100058871]
+S: A0143 OK [READ-ONLY] EXAMINE
+#    (0.004s)
+C: A0144 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH
+S: A0144 OK command completed in 711 microsec.
+#    (0.001s)
+C: A0145 EXAMINE "Folders/pmx-test/sub"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 1 EXISTS
+S: * 1 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 2]
+S: * OK [UIDVALIDITY 100058872]
+S: A0145 OK [READ-ONLY] EXAMINE
+#    (0.001s)
+C: A0146 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH 1
+S: A0146 OK command completed in 515 microsec.
+#    (0.001s)
+C: A0147 UID FETCH 1 (UID FLAGS BODY.PEEK[HEADER.FIELDS (X-Pm-Gluon-Id X-Pm-Internal-Id Message-Id)])
+S: * 1 FETCH (UID 1 FLAGS (\Recent \Seen) BODY[HEADER.FIELDS (X-PM-GLUON-ID X-PM-INTERNAL-ID MESSAGE-ID)] {210}
+S: X-Pm-Gluon-Id: 9c24a9cc-4481-4522-ad97-696d8c1658a9
+S: X-Pm-Internal-Id: vjsOkBMH51C43XfA8Cf6JJXcmHLfBK1ajiqHeM_PsJjEco4GcYc44f0cqqrXnU_GyJBs0dAO6HiZ1cdImmxFEQ==
+S: Message-Id: <pmx-probe-75c8a9-p1@pmx.invalid>
+S: 
+S: )
+S: A0147 OK command completed in 765 microsec.
+#    (0.001s)
+C: A0148 EXAMINE "Labels/pmx-test-l1"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 0 EXISTS
+S: * 0 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 2]
+S: * OK [UIDVALIDITY 100058873]
+S: A0148 OK [READ-ONLY] EXAMINE
+#    (0.001s)
+C: A0149 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH
+S: A0149 OK command completed in 134 microsec.
+#    (0.000s)
+C: A0150 EXAMINE "Labels/pmx-test-l2"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 0 EXISTS
+S: * 0 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 2]
+S: * OK [UIDVALIDITY 100058874]
+S: A0150 OK [READ-ONLY] EXAMINE
+#    (0.001s)
+C: A0151 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH
+S: A0151 OK command completed in 108 microsec.
+#    (0.000s)
+C: A0152 EXAMINE "All Mail"
+S: * FLAGS (\Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS (\Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057525]
+S: * OK [UNSEEN <n>]
+S: A0152 OK [READ-ONLY] EXAMINE
+#    (0.070s)
+C: A0153 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH 6349
+S: A0153 OK command completed in 1203481 microsec.
+#    (1.204s)
+C: A0154 UID FETCH 6349 (UID FLAGS BODY.PEEK[HEADER.FIELDS (X-Pm-Gluon-Id X-Pm-Internal-Id Message-Id)])
+S: * <n> FETCH (UID 6349 FLAGS (\Seen) BODY[HEADER.FIELDS (X-PM-GLUON-ID X-PM-INTERNAL-ID MESSAGE-ID)] {210}
+S: X-Pm-Gluon-Id: 9c24a9cc-4481-4522-ad97-696d8c1658a9
+S: X-Pm-Internal-Id: vjsOkBMH51C43XfA8Cf6JJXcmHLfBK1ajiqHeM_PsJjEco4GcYc44f0cqqrXnU_GyJBs0dAO6HiZ1cdImmxFEQ==
+S: Message-Id: <pmx-probe-75c8a9-p1@pmx.invalid>
+S: 
+S: )
+S: A0154 OK command completed in 368 microsec.
+#    (0.004s)
+C: A0155 EXAMINE "Trash"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057526]
+S: A0155 OK [READ-ONLY] EXAMINE
+#    (0.016s)
+C: A0156 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH
+S: A0156 OK command completed in 298747 microsec.
+#    (0.299s)
+C: A0157 EXAMINE "Spam"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057520]
+S: * OK [UNSEEN <n>]
+S: A0157 OK [READ-ONLY] EXAMINE
+#    (0.002s)
+C: A0158 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH
+S: A0158 OK command completed in 9023 microsec.
+#    (0.009s)
+# SNAPSHOT [P1 after MOVE l2 -> sub (28s)] P1
+#     Folders/pmx-test: absent
+#     Folders/pmx-test/sub: uid=1 flags=(\Recent \Seen) X-Pm-Gluon-Id=9c24a9cc-4481-4522-ad97-696d8c1658a9 X-Pm-Internal-Id=vjsOkBMH51C43XfA8Cf6JJXcmHLfBK1ajiqHeM_PsJjEco4GcYc44f0cqqrXnU_GyJBs0dAO6HiZ1cdImmxFEQ==
+#     Labels/pmx-test-l1: absent
+#     Labels/pmx-test-l2: absent
+#     All Mail: uid=6349 flags=(\Seen) X-Pm-Gluon-Id=9c24a9cc-4481-4522-ad97-696d8c1658a9 X-Pm-Internal-Id=vjsOkBMH51C43XfA8Cf6JJXcmHLfBK1ajiqHeM_PsJjEco4GcYc44f0cqqrXnU_GyJBs0dAO6HiZ1cdImmxFEQ==
+#     Trash: absent
+#     Spam: absent
+# === R3 E (item 1, Folders/*): expunge a LABELLED message from its folder ===
+C: A0159 EXAMINE "Folders/pmx-test"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 2 EXISTS
+S: * 0 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 4]
+S: * OK [UIDVALIDITY 100058871]
+S: A0159 OK [READ-ONLY] EXAMINE
+#    (0.002s)
+C: A0160 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p2@pmx.invalid>"
+S: * SEARCH 2
+S: A0160 OK command completed in 1583 microsec.
+#    (0.002s)
+C: A0161 SELECT "Folders/pmx-test"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 2 EXISTS
+S: * 0 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)] Flags permitted
+S: * OK [UIDNEXT 4] Predicted next UID
+S: * OK [UIDVALIDITY 100058871] UIDs valid
+S: A0161 OK [READ-WRITE] SELECT
+#    (0.002s)
+C: A0162 UID COPY 2 "Labels/pmx-test-l1"
+S: A0162 OK [COPYUID 100058873 2 2] command completed in 508275 microsec.
+#    (0.509s)
+C: A0163 EXAMINE "Folders/pmx-test"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 2 EXISTS
+S: * 0 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 4]
+S: * OK [UIDVALIDITY 100058871]
+S: A0163 OK [READ-ONLY] EXAMINE
+#    (0.002s)
+C: A0164 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p2@pmx.invalid>"
+S: * SEARCH 2
+S: A0164 OK command completed in 789 microsec.
+#    (0.001s)
+C: A0165 UID FETCH 2 (UID FLAGS BODY.PEEK[HEADER.FIELDS (X-Pm-Gluon-Id X-Pm-Internal-Id Message-Id)])
+S: * 1 FETCH (UID 2 FLAGS (\Seen) BODY[HEADER.FIELDS (X-PM-GLUON-ID X-PM-INTERNAL-ID MESSAGE-ID)] {210}
+S: X-Pm-Gluon-Id: 021cc923-a39c-4105-8f4a-144e18d9aac2
+S: X-Pm-Internal-Id: IM4tbgdvtWBY1OkTs-9HglArXBfznkte3OvAmCI68lSyVeQpk2ZlhshXgAQluv-fWcICvwsuUdlQjv4x0GqviQ==
+S: Message-Id: <pmx-probe-75c8a9-p2@pmx.invalid>
+S: 
+S: )
+S: A0165 OK command completed in 1161 microsec.
+#    (0.002s)
+C: A0166 EXAMINE "Folders/pmx-test/sub"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 1 EXISTS
+S: * 1 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 2]
+S: * OK [UIDVALIDITY 100058872]
+S: A0166 OK [READ-ONLY] EXAMINE
+#    (0.001s)
+C: A0167 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p2@pmx.invalid>"
+S: * SEARCH
+S: A0167 OK command completed in 420 microsec.
+#    (0.001s)
+C: A0168 EXAMINE "Labels/pmx-test-l1"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 1 EXISTS
+S: * 1 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 3]
+S: * OK [UIDVALIDITY 100058873]
+S: A0168 OK [READ-ONLY] EXAMINE
+#    (0.001s)
+C: A0169 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p2@pmx.invalid>"
+S: * SEARCH 2
+S: A0169 OK command completed in 375 microsec.
+#    (0.001s)
+C: A0170 UID FETCH 2 (UID FLAGS BODY.PEEK[HEADER.FIELDS (X-Pm-Gluon-Id X-Pm-Internal-Id Message-Id)])
+S: * 1 FETCH (UID 2 FLAGS (\Recent \Seen) BODY[HEADER.FIELDS (X-PM-GLUON-ID X-PM-INTERNAL-ID MESSAGE-ID)] {210}
+S: X-Pm-Gluon-Id: 021cc923-a39c-4105-8f4a-144e18d9aac2
+S: X-Pm-Internal-Id: IM4tbgdvtWBY1OkTs-9HglArXBfznkte3OvAmCI68lSyVeQpk2ZlhshXgAQluv-fWcICvwsuUdlQjv4x0GqviQ==
+S: Message-Id: <pmx-probe-75c8a9-p2@pmx.invalid>
+S: 
+S: )
+S: A0170 OK command completed in 510 microsec.
+#    (0.001s)
+C: A0171 EXAMINE "Labels/pmx-test-l2"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 0 EXISTS
+S: * 0 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 2]
+S: * OK [UIDVALIDITY 100058874]
+S: A0171 OK [READ-ONLY] EXAMINE
+#    (0.001s)
+C: A0172 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p2@pmx.invalid>"
+S: * SEARCH
+S: A0172 OK command completed in 109 microsec.
+#    (0.000s)
+C: A0173 EXAMINE "All Mail"
+S: * FLAGS (\Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS (\Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057525]
+S: * OK [UNSEEN <n>]
+S: A0173 OK [READ-ONLY] EXAMINE
+#    (0.063s)
+C: A0174 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p2@pmx.invalid>"
+S: * SEARCH 6350
+S: A0174 OK command completed in 1227026 microsec.
+#    (1.227s)
+C: A0175 UID FETCH 6350 (UID FLAGS BODY.PEEK[HEADER.FIELDS (X-Pm-Gluon-Id X-Pm-Internal-Id Message-Id)])
+S: * <n> FETCH (UID 6350 FLAGS (\Recent \Seen) BODY[HEADER.FIELDS (X-PM-GLUON-ID X-PM-INTERNAL-ID MESSAGE-ID)] {210}
+S: X-Pm-Gluon-Id: 021cc923-a39c-4105-8f4a-144e18d9aac2
+S: X-Pm-Internal-Id: IM4tbgdvtWBY1OkTs-9HglArXBfznkte3OvAmCI68lSyVeQpk2ZlhshXgAQluv-fWcICvwsuUdlQjv4x0GqviQ==
+S: Message-Id: <pmx-probe-75c8a9-p2@pmx.invalid>
+S: 
+S: )
+S: A0175 OK command completed in 451 microsec.
+#    (0.001s)
+C: A0176 EXAMINE "Trash"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057526]
+S: A0176 OK [READ-ONLY] EXAMINE
+#    (0.012s)
+C: A0177 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p2@pmx.invalid>"
+S: * SEARCH
+S: A0177 OK command completed in 230184 microsec.
+#    (0.231s)
+C: A0178 EXAMINE "Spam"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057520]
+S: * OK [UNSEEN <n>]
+S: A0178 OK [READ-ONLY] EXAMINE
+#    (0.002s)
+C: A0179 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p2@pmx.invalid>"
+S: * SEARCH
+S: A0179 OK command completed in 24245 microsec.
+#    (0.025s)
+# SNAPSHOT [P2 labelled l1] P2
+#     Folders/pmx-test: uid=2 flags=(\Seen) X-Pm-Gluon-Id=021cc923-a39c-4105-8f4a-144e18d9aac2 X-Pm-Internal-Id=IM4tbgdvtWBY1OkTs-9HglArXBfznkte3OvAmCI68lSyVeQpk2ZlhshXgAQluv-fWcICvwsuUdlQjv4x0GqviQ==
+#     Folders/pmx-test/sub: absent
+#     Labels/pmx-test-l1: uid=2 flags=(\Recent \Seen) X-Pm-Gluon-Id=021cc923-a39c-4105-8f4a-144e18d9aac2 X-Pm-Internal-Id=IM4tbgdvtWBY1OkTs-9HglArXBfznkte3OvAmCI68lSyVeQpk2ZlhshXgAQluv-fWcICvwsuUdlQjv4x0GqviQ==
+#     Labels/pmx-test-l2: absent
+#     All Mail: uid=6350 flags=(\Recent \Seen) X-Pm-Gluon-Id=021cc923-a39c-4105-8f4a-144e18d9aac2 X-Pm-Internal-Id=IM4tbgdvtWBY1OkTs-9HglArXBfznkte3OvAmCI68lSyVeQpk2ZlhshXgAQluv-fWcICvwsuUdlQjv4x0GqviQ==
+#     Trash: absent
+#     Spam: absent
+C: A0180 EXAMINE "Folders/pmx-test"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 2 EXISTS
+S: * 0 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 4]
+S: * OK [UIDVALIDITY 100058871]
+S: A0180 OK [READ-ONLY] EXAMINE
+#    (0.002s)
+C: A0181 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p2@pmx.invalid>"
+S: * SEARCH 2
+S: A0181 OK command completed in 605 microsec.
+#    (0.001s)
+C: A0182 SELECT "Folders/pmx-test"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 2 EXISTS
+S: * 0 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)] Flags permitted
+S: * OK [UIDNEXT 4] Predicted next UID
+S: * OK [UIDVALIDITY 100058871] UIDs valid
+S: A0182 OK [READ-WRITE] SELECT
+#    (0.001s)
+C: A0183 UID STORE 2 +FLAGS (\Deleted)
+S: * 1 FETCH (FLAGS (\Deleted \Seen) UID 2)
+S: A0183 OK command completed in 455 microsec.
+#    (0.001s)
+C: A0184 UID EXPUNGE 2
+S: * 1 EXPUNGE
+S: A0184 OK EXPUNGE
+#    (0.458s)
+C: A0185 EXAMINE "Folders/pmx-test"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 1 EXISTS
+S: * 0 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 4]
+S: * OK [UIDVALIDITY 100058871]
+S: A0185 OK [READ-ONLY] EXAMINE
+#    (0.001s)
+C: A0186 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p2@pmx.invalid>"
+S: * SEARCH
+S: A0186 OK command completed in 696 microsec.
+#    (0.001s)
+C: A0187 EXAMINE "Folders/pmx-test/sub"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 1 EXISTS
+S: * 1 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 2]
+S: * OK [UIDVALIDITY 100058872]
+S: A0187 OK [READ-ONLY] EXAMINE
+#    (0.001s)
+C: A0188 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p2@pmx.invalid>"
+S: * SEARCH
+S: A0188 OK command completed in 596 microsec.
+#    (0.001s)
+C: A0189 EXAMINE "Labels/pmx-test-l1"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 1 EXISTS
+S: * 1 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 3]
+S: * OK [UIDVALIDITY 100058873]
+S: A0189 OK [READ-ONLY] EXAMINE
+#    (0.001s)
+C: A0190 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p2@pmx.invalid>"
+S: * SEARCH 2
+S: A0190 OK command completed in 692 microsec.
+#    (0.001s)
+C: A0191 UID FETCH 2 (UID FLAGS BODY.PEEK[HEADER.FIELDS (X-Pm-Gluon-Id X-Pm-Internal-Id Message-Id)])
+S: * 1 FETCH (UID 2 FLAGS (\Recent \Seen) BODY[HEADER.FIELDS (X-PM-GLUON-ID X-PM-INTERNAL-ID MESSAGE-ID)] {210}
+S: X-Pm-Gluon-Id: 021cc923-a39c-4105-8f4a-144e18d9aac2
+S: X-Pm-Internal-Id: IM4tbgdvtWBY1OkTs-9HglArXBfznkte3OvAmCI68lSyVeQpk2ZlhshXgAQluv-fWcICvwsuUdlQjv4x0GqviQ==
+S: Message-Id: <pmx-probe-75c8a9-p2@pmx.invalid>
+S: 
+S: )
+S: A0191 OK command completed in 707 microsec.
+#    (0.001s)
+C: A0192 EXAMINE "Labels/pmx-test-l2"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 0 EXISTS
+S: * 0 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 2]
+S: * OK [UIDVALIDITY 100058874]
+S: A0192 OK [READ-ONLY] EXAMINE
+#    (0.001s)
+C: A0193 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p2@pmx.invalid>"
+S: * SEARCH
+S: A0193 OK command completed in 160 microsec.
+#    (0.000s)
+C: A0194 EXAMINE "All Mail"
+S: * FLAGS (\Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS (\Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057525]
+S: * OK [UNSEEN <n>]
+S: A0194 OK [READ-ONLY] EXAMINE
+#    (0.039s)
+C: A0195 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p2@pmx.invalid>"
+S: * SEARCH 6350
+S: A0195 OK command completed in 570121 microsec.
+#    (0.570s)
+C: A0196 UID FETCH 6350 (UID FLAGS BODY.PEEK[HEADER.FIELDS (X-Pm-Gluon-Id X-Pm-Internal-Id Message-Id)])
+S: * <n> FETCH (UID 6350 FLAGS (\Recent \Seen) BODY[HEADER.FIELDS (X-PM-GLUON-ID X-PM-INTERNAL-ID MESSAGE-ID)] {210}
+S: X-Pm-Gluon-Id: 021cc923-a39c-4105-8f4a-144e18d9aac2
+S: X-Pm-Internal-Id: IM4tbgdvtWBY1OkTs-9HglArXBfznkte3OvAmCI68lSyVeQpk2ZlhshXgAQluv-fWcICvwsuUdlQjv4x0GqviQ==
+S: Message-Id: <pmx-probe-75c8a9-p2@pmx.invalid>
+S: 
+S: )
+S: A0196 OK command completed in 268 microsec.
+#    (0.001s)
+C: A0197 EXAMINE "Trash"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057526]
+S: A0197 OK [READ-ONLY] EXAMINE
+#    (0.008s)
+C: A0198 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p2@pmx.invalid>"
+S: * SEARCH
+S: A0198 OK command completed in 125212 microsec.
+#    (0.126s)
+C: A0199 EXAMINE "Spam"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057520]
+S: * OK [UNSEEN <n>]
+S: A0199 OK [READ-ONLY] EXAMINE
+#    (0.001s)
+C: A0200 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p2@pmx.invalid>"
+S: * SEARCH
+S: A0200 OK command completed in 2723 microsec.
+#    (0.003s)
+# SNAPSHOT [P2 20s after folder expunge] P2
+#     Folders/pmx-test: absent
+#     Folders/pmx-test/sub: absent
+#     Labels/pmx-test-l1: uid=2 flags=(\Recent \Seen) X-Pm-Gluon-Id=021cc923-a39c-4105-8f4a-144e18d9aac2 X-Pm-Internal-Id=IM4tbgdvtWBY1OkTs-9HglArXBfznkte3OvAmCI68lSyVeQpk2ZlhshXgAQluv-fWcICvwsuUdlQjv4x0GqviQ==
+#     Labels/pmx-test-l2: absent
+#     All Mail: uid=6350 flags=(\Recent \Seen) X-Pm-Gluon-Id=021cc923-a39c-4105-8f4a-144e18d9aac2 X-Pm-Internal-Id=IM4tbgdvtWBY1OkTs-9HglArXBfznkte3OvAmCI68lSyVeQpk2ZlhshXgAQluv-fWcICvwsuUdlQjv4x0GqviQ==
+#     Trash: absent
+#     Spam: absent
+# === R3 F: label a message in a label mailbox with a second label (COPY label -> label) ===
+C: A0201 EXAMINE "Folders/pmx-test"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 1 EXISTS
+S: * 0 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 4]
+S: * OK [UIDVALIDITY 100058871]
+S: A0201 OK [READ-ONLY] EXAMINE
+#    (0.000s)
+C: A0202 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p3@pmx.invalid>"
+S: * SEARCH 3
+S: A0202 OK command completed in 97 microsec.
+#    (0.000s)
+C: A0203 SELECT "Folders/pmx-test"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 1 EXISTS
+S: * 0 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)] Flags permitted
+S: * OK [UIDNEXT 4] Predicted next UID
+S: * OK [UIDVALIDITY 100058871] UIDs valid
+S: A0203 OK [READ-WRITE] SELECT
+#    (0.000s)
+C: A0204 UID COPY 3 "Labels/pmx-test-l1"
+S: A0204 OK [COPYUID 100058873 3 3] command completed in 467378 microsec.
+#    (0.468s)
+C: A0205 EXAMINE "Labels/pmx-test-l1"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 2 EXISTS
+S: * 2 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 4]
+S: * OK [UIDVALIDITY 100058873]
+S: A0205 OK [READ-ONLY] EXAMINE
+#    (0.001s)
+C: A0206 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p3@pmx.invalid>"
+S: * SEARCH 3
+S: A0206 OK command completed in 657 microsec.
+#    (0.001s)
+C: A0207 SELECT "Labels/pmx-test-l1"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 2 EXISTS
+S: * 2 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)] Flags permitted
+S: * OK [UIDNEXT 4] Predicted next UID
+S: * OK [UIDVALIDITY 100058873] UIDs valid
+S: A0207 OK [READ-WRITE] SELECT
+#    (0.001s)
+C: A0208 UID COPY 3 "Labels/pmx-test-l2"
+S: A0208 OK [COPYUID 100058874 3 2] command completed in 836815 microsec.
+#    (0.837s)
+C: A0209 EXAMINE "Folders/pmx-test"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 1 EXISTS
+S: * 0 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 4]
+S: * OK [UIDVALIDITY 100058871]
+S: A0209 OK [READ-ONLY] EXAMINE
+#    (0.001s)
+C: A0210 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p3@pmx.invalid>"
+S: * SEARCH 3
+S: A0210 OK command completed in 314 microsec.
+#    (0.000s)
+C: A0211 UID FETCH 3 (UID FLAGS BODY.PEEK[HEADER.FIELDS (X-Pm-Gluon-Id X-Pm-Internal-Id Message-Id)])
+S: * 1 FETCH (UID 3 FLAGS (\Seen) BODY[HEADER.FIELDS (X-PM-GLUON-ID X-PM-INTERNAL-ID MESSAGE-ID)] {210}
+S: X-Pm-Gluon-Id: 5eb9d699-1dbd-41af-baa0-a91d7ada70e6
+S: X-Pm-Internal-Id: tnAicMfyfFHFU4cYp8Sf0q50TLjnZ2LB2Px_PvWTOv8USS2fX7GX6sfDNg5Q2xYvXLsNZWVbIhVV70tTVuTSlg==
+S: Message-Id: <pmx-probe-75c8a9-p3@pmx.invalid>
+S: 
+S: )
+S: A0211 OK command completed in 365 microsec.
+#    (0.001s)
+C: A0212 EXAMINE "Folders/pmx-test/sub"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 1 EXISTS
+S: * 1 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 2]
+S: * OK [UIDVALIDITY 100058872]
+S: A0212 OK [READ-ONLY] EXAMINE
+#    (0.001s)
+C: A0213 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p3@pmx.invalid>"
+S: * SEARCH
+S: A0213 OK command completed in 238 microsec.
+#    (0.000s)
+C: A0214 EXAMINE "Labels/pmx-test-l1"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 2 EXISTS
+S: * 0 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 4]
+S: * OK [UIDVALIDITY 100058873]
+S: A0214 OK [READ-ONLY] EXAMINE
+#    (0.000s)
+C: A0215 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p3@pmx.invalid>"
+S: * SEARCH 3
+S: A0215 OK command completed in 739 microsec.
+#    (0.001s)
+C: A0216 UID FETCH 3 (UID FLAGS BODY.PEEK[HEADER.FIELDS (X-Pm-Gluon-Id X-Pm-Internal-Id Message-Id)])
+S: * 2 FETCH (UID 3 FLAGS (\Seen) BODY[HEADER.FIELDS (X-PM-GLUON-ID X-PM-INTERNAL-ID MESSAGE-ID)] {210}
+S: X-Pm-Gluon-Id: 5eb9d699-1dbd-41af-baa0-a91d7ada70e6
+S: X-Pm-Internal-Id: tnAicMfyfFHFU4cYp8Sf0q50TLjnZ2LB2Px_PvWTOv8USS2fX7GX6sfDNg5Q2xYvXLsNZWVbIhVV70tTVuTSlg==
+S: Message-Id: <pmx-probe-75c8a9-p3@pmx.invalid>
+S: 
+S: )
+S: A0216 OK command completed in 704 microsec.
+#    (0.001s)
+C: A0217 EXAMINE "Labels/pmx-test-l2"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 1 EXISTS
+S: * 1 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 3]
+S: * OK [UIDVALIDITY 100058874]
+S: A0217 OK [READ-ONLY] EXAMINE
+#    (0.001s)
+C: A0218 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p3@pmx.invalid>"
+S: * SEARCH 2
+S: A0218 OK command completed in 305 microsec.
+#    (0.001s)
+C: A0219 UID FETCH 2 (UID FLAGS BODY.PEEK[HEADER.FIELDS (X-Pm-Gluon-Id X-Pm-Internal-Id Message-Id)])
+S: * 1 FETCH (UID 2 FLAGS (\Recent \Seen) BODY[HEADER.FIELDS (X-PM-GLUON-ID X-PM-INTERNAL-ID MESSAGE-ID)] {210}
+S: X-Pm-Gluon-Id: 5eb9d699-1dbd-41af-baa0-a91d7ada70e6
+S: X-Pm-Internal-Id: tnAicMfyfFHFU4cYp8Sf0q50TLjnZ2LB2Px_PvWTOv8USS2fX7GX6sfDNg5Q2xYvXLsNZWVbIhVV70tTVuTSlg==
+S: Message-Id: <pmx-probe-75c8a9-p3@pmx.invalid>
+S: 
+S: )
+S: A0219 OK command completed in 429 microsec.
+#    (0.001s)
+C: A0220 EXAMINE "All Mail"
+S: * FLAGS (\Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS (\Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057525]
+S: * OK [UNSEEN <n>]
+S: A0220 OK [READ-ONLY] EXAMINE
+#    (0.045s)
+C: A0221 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p3@pmx.invalid>"
+S: * SEARCH 6415
+S: A0221 OK command completed in 688210 microsec.
+#    (0.688s)
+C: A0222 UID FETCH 6415 (UID FLAGS BODY.PEEK[HEADER.FIELDS (X-Pm-Gluon-Id X-Pm-Internal-Id Message-Id)])
+S: * <n> FETCH (UID 6415 FLAGS (\Recent \Seen) BODY[HEADER.FIELDS (X-PM-GLUON-ID X-PM-INTERNAL-ID MESSAGE-ID)] {210}
+S: X-Pm-Gluon-Id: 5eb9d699-1dbd-41af-baa0-a91d7ada70e6
+S: X-Pm-Internal-Id: tnAicMfyfFHFU4cYp8Sf0q50TLjnZ2LB2Px_PvWTOv8USS2fX7GX6sfDNg5Q2xYvXLsNZWVbIhVV70tTVuTSlg==
+S: Message-Id: <pmx-probe-75c8a9-p3@pmx.invalid>
+S: 
+S: )
+S: A0222 OK command completed in 275 microsec.
+#    (0.000s)
+C: A0223 EXAMINE "Trash"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057526]
+S: A0223 OK [READ-ONLY] EXAMINE
+#    (0.014s)
+C: A0224 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p3@pmx.invalid>"
+S: * SEARCH
+S: A0224 OK command completed in 105426 microsec.
+#    (0.106s)
+C: A0225 EXAMINE "Spam"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057520]
+S: * OK [UNSEEN <n>]
+S: A0225 OK [READ-ONLY] EXAMINE
+#    (0.001s)
+C: A0226 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p3@pmx.invalid>"
+S: * SEARCH
+S: A0226 OK command completed in 4333 microsec.
+#    (0.005s)
+# SNAPSHOT [P3 after COPY l1 -> l2] P3
+#     Folders/pmx-test: uid=3 flags=(\Seen) X-Pm-Gluon-Id=5eb9d699-1dbd-41af-baa0-a91d7ada70e6 X-Pm-Internal-Id=tnAicMfyfFHFU4cYp8Sf0q50TLjnZ2LB2Px_PvWTOv8USS2fX7GX6sfDNg5Q2xYvXLsNZWVbIhVV70tTVuTSlg==
+#     Folders/pmx-test/sub: absent
+#     Labels/pmx-test-l1: uid=3 flags=(\Seen) X-Pm-Gluon-Id=5eb9d699-1dbd-41af-baa0-a91d7ada70e6 X-Pm-Internal-Id=tnAicMfyfFHFU4cYp8Sf0q50TLjnZ2LB2Px_PvWTOv8USS2fX7GX6sfDNg5Q2xYvXLsNZWVbIhVV70tTVuTSlg==
+#     Labels/pmx-test-l2: uid=2 flags=(\Recent \Seen) X-Pm-Gluon-Id=5eb9d699-1dbd-41af-baa0-a91d7ada70e6 X-Pm-Internal-Id=tnAicMfyfFHFU4cYp8Sf0q50TLjnZ2LB2Px_PvWTOv8USS2fX7GX6sfDNg5Q2xYvXLsNZWVbIhVV70tTVuTSlg==
+#     All Mail: uid=6415 flags=(\Recent \Seen) X-Pm-Gluon-Id=5eb9d699-1dbd-41af-baa0-a91d7ada70e6 X-Pm-Internal-Id=tnAicMfyfFHFU4cYp8Sf0q50TLjnZ2LB2Px_PvWTOv8USS2fX7GX6sfDNg5Q2xYvXLsNZWVbIhVV70tTVuTSlg==
+#     Trash: absent
+#     Spam: absent
+# === R3 G: DELETE a label mailbox that still holds messages ===
+C: A0227 UNSELECT
+S: A0227 OK UNSELECT
+#    (0.000s)
+C: A0228 DELETE "Labels/pmx-test-l1"
+S: A0228 OK DELETE
+#    (0.420s)
+C: A0229 EXAMINE "Folders/pmx-test"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 1 EXISTS
+S: * 0 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 4]
+S: * OK [UIDVALIDITY 100058871]
+S: A0229 OK [READ-ONLY] EXAMINE
+#    (0.003s)
+C: A0230 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p3@pmx.invalid>"
+S: * SEARCH 3
+S: A0230 OK command completed in 576 microsec.
+#    (0.001s)
+C: A0231 UID FETCH 3 (UID FLAGS BODY.PEEK[HEADER.FIELDS (X-Pm-Gluon-Id X-Pm-Internal-Id Message-Id)])
+S: * 1 FETCH (UID 3 FLAGS (\Seen) BODY[HEADER.FIELDS (X-PM-GLUON-ID X-PM-INTERNAL-ID MESSAGE-ID)] {210}
+S: X-Pm-Gluon-Id: 5eb9d699-1dbd-41af-baa0-a91d7ada70e6
+S: X-Pm-Internal-Id: tnAicMfyfFHFU4cYp8Sf0q50TLjnZ2LB2Px_PvWTOv8USS2fX7GX6sfDNg5Q2xYvXLsNZWVbIhVV70tTVuTSlg==
+S: Message-Id: <pmx-probe-75c8a9-p3@pmx.invalid>
+S: 
+S: )
+S: A0231 OK command completed in 559 microsec.
+#    (0.002s)
+C: A0232 EXAMINE "Folders/pmx-test/sub"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 1 EXISTS
+S: * 1 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 2]
+S: * OK [UIDVALIDITY 100058872]
+S: A0232 OK [READ-ONLY] EXAMINE
+#    (0.002s)
+C: A0233 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p3@pmx.invalid>"
+S: * SEARCH
+S: A0233 OK command completed in 782 microsec.
+#    (0.001s)
+C: A0234 EXAMINE "Labels/pmx-test-l1"
+S: A0234 NO no such mailbox
+#    (0.001s)
+C: A0235 EXAMINE "Labels/pmx-test-l2"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 1 EXISTS
+S: * 1 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 3]
+S: * OK [UIDVALIDITY 100058874]
+S: A0235 OK [READ-ONLY] EXAMINE
+#    (0.002s)
+C: A0236 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p3@pmx.invalid>"
+S: * SEARCH 2
+S: A0236 OK command completed in 2230 microsec.
+#    (0.002s)
+C: A0237 UID FETCH 2 (UID FLAGS BODY.PEEK[HEADER.FIELDS (X-Pm-Gluon-Id X-Pm-Internal-Id Message-Id)])
+S: * 1 FETCH (UID 2 FLAGS (\Recent \Seen) BODY[HEADER.FIELDS (X-PM-GLUON-ID X-PM-INTERNAL-ID MESSAGE-ID)] {210}
+S: X-Pm-Gluon-Id: 5eb9d699-1dbd-41af-baa0-a91d7ada70e6
+S: X-Pm-Internal-Id: tnAicMfyfFHFU4cYp8Sf0q50TLjnZ2LB2Px_PvWTOv8USS2fX7GX6sfDNg5Q2xYvXLsNZWVbIhVV70tTVuTSlg==
+S: Message-Id: <pmx-probe-75c8a9-p3@pmx.invalid>
+S: 
+S: )
+S: A0237 OK command completed in 1052 microsec.
+#    (0.001s)
+C: A0238 EXAMINE "All Mail"
+S: * FLAGS (\Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS (\Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057525]
+S: * OK [UNSEEN <n>]
+S: A0238 OK [READ-ONLY] EXAMINE
+#    (0.123s)
+C: A0239 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p3@pmx.invalid>"
+S: * SEARCH 6415
+S: A0239 OK command completed in 915344 microsec.
+#    (0.916s)
+C: A0240 UID FETCH 6415 (UID FLAGS BODY.PEEK[HEADER.FIELDS (X-Pm-Gluon-Id X-Pm-Internal-Id Message-Id)])
+S: * <n> FETCH (UID 6415 FLAGS (\Recent \Seen) BODY[HEADER.FIELDS (X-PM-GLUON-ID X-PM-INTERNAL-ID MESSAGE-ID)] {210}
+S: X-Pm-Gluon-Id: 5eb9d699-1dbd-41af-baa0-a91d7ada70e6
+S: X-Pm-Internal-Id: tnAicMfyfFHFU4cYp8Sf0q50TLjnZ2LB2Px_PvWTOv8USS2fX7GX6sfDNg5Q2xYvXLsNZWVbIhVV70tTVuTSlg==
+S: Message-Id: <pmx-probe-75c8a9-p3@pmx.invalid>
+S: 
+S: )
+S: A0240 OK command completed in 362 microsec.
+#    (0.001s)
+C: A0241 EXAMINE "Trash"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057526]
+S: A0241 OK [READ-ONLY] EXAMINE
+#    (0.016s)
+C: A0242 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p3@pmx.invalid>"
+S: * SEARCH
+S: A0242 OK command completed in 152157 microsec.
+#    (0.152s)
+C: A0243 EXAMINE "Spam"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057520]
+S: * OK [UNSEEN <n>]
+S: A0243 OK [READ-ONLY] EXAMINE
+#    (0.002s)
+C: A0244 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p3@pmx.invalid>"
+S: * SEARCH
+S: A0244 OK command completed in 8576 microsec.
+#    (0.009s)
+# SNAPSHOT [P3 after DELETE of l1] P3
+#     Folders/pmx-test: uid=3 flags=(\Seen) X-Pm-Gluon-Id=5eb9d699-1dbd-41af-baa0-a91d7ada70e6 X-Pm-Internal-Id=tnAicMfyfFHFU4cYp8Sf0q50TLjnZ2LB2Px_PvWTOv8USS2fX7GX6sfDNg5Q2xYvXLsNZWVbIhVV70tTVuTSlg==
+#     Folders/pmx-test/sub: absent
+#     Labels/pmx-test-l1: <no such mailbox>
+#     Labels/pmx-test-l2: uid=2 flags=(\Recent \Seen) X-Pm-Gluon-Id=5eb9d699-1dbd-41af-baa0-a91d7ada70e6 X-Pm-Internal-Id=tnAicMfyfFHFU4cYp8Sf0q50TLjnZ2LB2Px_PvWTOv8USS2fX7GX6sfDNg5Q2xYvXLsNZWVbIhVV70tTVuTSlg==
+#     All Mail: uid=6415 flags=(\Recent \Seen) X-Pm-Gluon-Id=5eb9d699-1dbd-41af-baa0-a91d7ada70e6 X-Pm-Internal-Id=tnAicMfyfFHFU4cYp8Sf0q50TLjnZ2LB2Px_PvWTOv8USS2fX7GX6sfDNg5Q2xYvXLsNZWVbIhVV70tTVuTSlg==
+#     Trash: absent
+#     Spam: absent
+C: A0245 EXAMINE "Folders/pmx-test"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 1 EXISTS
+S: * 0 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 4]
+S: * OK [UIDVALIDITY 100058871]
+S: A0245 OK [READ-ONLY] EXAMINE
+#    (0.001s)
+C: A0246 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p2@pmx.invalid>"
+S: * SEARCH
+S: A0246 OK command completed in 154 microsec.
+#    (0.000s)
+C: A0247 EXAMINE "Folders/pmx-test/sub"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 1 EXISTS
+S: * 1 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 2]
+S: * OK [UIDVALIDITY 100058872]
+S: A0247 OK [READ-ONLY] EXAMINE
+#    (0.000s)
+C: A0248 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p2@pmx.invalid>"
+S: * SEARCH
+S: A0248 OK command completed in 243 microsec.
+#    (0.000s)
+C: A0249 EXAMINE "Labels/pmx-test-l1"
+S: A0249 NO no such mailbox
+#    (0.000s)
+C: A0250 EXAMINE "Labels/pmx-test-l2"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 1 EXISTS
+S: * 1 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 3]
+S: * OK [UIDVALIDITY 100058874]
+S: A0250 OK [READ-ONLY] EXAMINE
+#    (0.000s)
+C: A0251 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p2@pmx.invalid>"
+S: * SEARCH
+S: A0251 OK command completed in 113 microsec.
+#    (0.000s)
+C: A0252 EXAMINE "All Mail"
+S: * FLAGS (\Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS (\Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057525]
+S: * OK [UNSEEN <n>]
+S: A0252 OK [READ-ONLY] EXAMINE
+#    (0.039s)
+C: A0253 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p2@pmx.invalid>"
+S: * SEARCH 6350
+S: A0253 OK command completed in 616660 microsec.
+#    (0.617s)
+C: A0254 UID FETCH 6350 (UID FLAGS BODY.PEEK[HEADER.FIELDS (X-Pm-Gluon-Id X-Pm-Internal-Id Message-Id)])
+S: * <n> FETCH (UID 6350 FLAGS (\Recent \Seen) BODY[HEADER.FIELDS (X-PM-GLUON-ID X-PM-INTERNAL-ID MESSAGE-ID)] {210}
+S: X-Pm-Gluon-Id: 021cc923-a39c-4105-8f4a-144e18d9aac2
+S: X-Pm-Internal-Id: IM4tbgdvtWBY1OkTs-9HglArXBfznkte3OvAmCI68lSyVeQpk2ZlhshXgAQluv-fWcICvwsuUdlQjv4x0GqviQ==
+S: Message-Id: <pmx-probe-75c8a9-p2@pmx.invalid>
+S: 
+S: )
+S: A0254 OK command completed in 1260 microsec.
+#    (0.001s)
+C: A0255 EXAMINE "Trash"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057526]
+S: A0255 OK [READ-ONLY] EXAMINE
+#    (0.014s)
+C: A0256 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p2@pmx.invalid>"
+S: * SEARCH
+S: A0256 OK command completed in 91123 microsec.
+#    (0.091s)
+C: A0257 EXAMINE "Spam"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057520]
+S: * OK [UNSEEN <n>]
+S: A0257 OK [READ-ONLY] EXAMINE
+#    (0.001s)
+C: A0258 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p2@pmx.invalid>"
+S: * SEARCH
+S: A0258 OK command completed in 3033 microsec.
+#    (0.003s)
+# SNAPSHOT [P2 after DELETE of l1] P2
+#     Folders/pmx-test: absent
+#     Folders/pmx-test/sub: absent
+#     Labels/pmx-test-l1: <no such mailbox>
+#     Labels/pmx-test-l2: absent
+#     All Mail: uid=6350 flags=(\Recent \Seen) X-Pm-Gluon-Id=021cc923-a39c-4105-8f4a-144e18d9aac2 X-Pm-Internal-Id=IM4tbgdvtWBY1OkTs-9HglArXBfznkte3OvAmCI68lSyVeQpk2ZlhshXgAQluv-fWcICvwsuUdlQjv4x0GqviQ==
+#     Trash: absent
+#     Spam: absent
+# === R3 cleanup ===
+C: A0259 EXAMINE "Trash"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057526]
+S: A0259 OK [READ-ONLY] EXAMINE
+#    (0.006s)
+C: A0260 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH
+S: A0260 OK command completed in 81144 microsec.
+#    (0.081s)
+C: A0261 EXAMINE "Folders/pmx-test"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 1 EXISTS
+S: * 0 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 4]
+S: * OK [UIDVALIDITY 100058871]
+S: A0261 OK [READ-ONLY] EXAMINE
+#    (0.002s)
+C: A0262 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH
+S: A0262 OK command completed in 137 microsec.
+#    (0.000s)
+C: A0263 EXAMINE "Folders/pmx-test/sub"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 1 EXISTS
+S: * 1 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 2]
+S: * OK [UIDVALIDITY 100058872]
+S: A0263 OK [READ-ONLY] EXAMINE
+#    (0.000s)
+C: A0264 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH 1
+S: A0264 OK command completed in 94 microsec.
+#    (0.000s)
+C: A0265 SELECT "Folders/pmx-test/sub"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 1 EXISTS
+S: * 1 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)] Flags permitted
+S: * OK [UIDNEXT 2] Predicted next UID
+S: * OK [UIDVALIDITY 100058872] UIDs valid
+S: A0265 OK [READ-WRITE] SELECT
+#    (0.001s)
+C: A0266 UID MOVE 1 "Trash"
+S: * OK [COPYUID 100057526 1 1491]
+S: * 1 EXPUNGE
+S: A0266 OK command completed in 1246810 microsec.
+#    (1.247s)
+C: A0267 EXAMINE "Trash"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057526]
+S: A0267 OK [READ-ONLY] EXAMINE
+#    (0.020s)
+C: A0268 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH 1491
+S: A0268 OK command completed in 92907 microsec.
+#    (0.093s)
+# LAG P1 visible in Trash after 0.1s
+C: A0269 EXAMINE "Trash"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057526]
+S: A0269 OK [READ-ONLY] EXAMINE
+#    (0.007s)
+C: A0270 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH 1491
+S: A0270 OK command completed in 95568 microsec.
+#    (0.096s)
+C: A0271 SELECT "Trash"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)] Flags permitted
+S: * OK [UIDNEXT <n>] Predicted next UID
+S: * OK [UIDVALIDITY 100057526] UIDs valid
+S: A0271 OK [READ-WRITE] SELECT
+#    (0.007s)
+C: A0272 UID STORE 1491 +FLAGS (\Deleted)
+S: * <n> FETCH (FLAGS (\Deleted \Recent \Seen) UID 1491)
+S: A0272 OK command completed in 338 microsec.
+#    (0.000s)
+C: A0273 UID EXPUNGE 1491
+S: * <n> EXPUNGE
+S: A0273 OK EXPUNGE
+#    (3.076s)
+C: A0274 EXAMINE "Trash"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057526]
+S: A0274 OK [READ-ONLY] EXAMINE
+#    (0.020s)
+C: A0275 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p2@pmx.invalid>"
+S: * SEARCH
+S: A0275 OK command completed in 99653 microsec.
+#    (0.100s)
+C: A0276 EXAMINE "Folders/pmx-test"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 1 EXISTS
+S: * 0 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 4]
+S: * OK [UIDVALIDITY 100058871]
+S: A0276 OK [READ-ONLY] EXAMINE
+#    (0.001s)
+C: A0277 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p2@pmx.invalid>"
+S: * SEARCH
+S: A0277 OK command completed in 193 microsec.
+#    (0.000s)
+C: A0278 EXAMINE "Folders/pmx-test/sub"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 0 EXISTS
+S: * 0 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 2]
+S: * OK [UIDVALIDITY 100058872]
+S: A0278 OK [READ-ONLY] EXAMINE
+#    (0.000s)
+C: A0279 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p2@pmx.invalid>"
+S: * SEARCH
+S: A0279 OK command completed in 36 microsec.
+#    (0.000s)
+C: A0280 EXAMINE "All Mail"
+S: * FLAGS (\Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS (\Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057525]
+S: * OK [UNSEEN <n>]
+S: A0280 OK [READ-ONLY] EXAMINE
+#    (0.042s)
+C: A0281 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p2@pmx.invalid>"
+S: * SEARCH 6350
+S: A0281 OK command completed in 501686 microsec.
+#    (0.502s)
+C: A0282 SELECT "All Mail"
+S: * FLAGS (\Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS (\Flagged \Seen)] Flags permitted
+S: * OK [UIDNEXT <n>] Predicted next UID
+S: * OK [UIDVALIDITY 100057525] UIDs valid
+S: * OK [UNSEEN <n>] Unseen messages
+S: A0282 OK [READ-WRITE] SELECT
+#    (0.030s)
+C: A0283 UID COPY 6350 "Trash"
+S: A0283 OK [COPYUID 100057526 6350 1492] command completed in 844231 microsec.
+#    (0.845s)
+# P2: UID COPY from All Mail to Trash -> OK
+C: A0284 EXAMINE "Trash"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057526]
+S: A0284 OK [READ-ONLY] EXAMINE
+#    (0.025s)
+C: A0285 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p2@pmx.invalid>"
+S: * SEARCH 1492
+S: A0285 OK command completed in 92280 microsec.
+#    (0.092s)
+# LAG P2 visible in Trash after 0.1s
+C: A0286 EXAMINE "Trash"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057526]
+S: A0286 OK [READ-ONLY] EXAMINE
+#    (0.006s)
+C: A0287 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p2@pmx.invalid>"
+S: * SEARCH 1492
+S: A0287 OK command completed in 100396 microsec.
+#    (0.101s)
+C: A0288 SELECT "Trash"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)] Flags permitted
+S: * OK [UIDNEXT <n>] Predicted next UID
+S: * OK [UIDVALIDITY 100057526] UIDs valid
+S: A0288 OK [READ-WRITE] SELECT
+#    (0.008s)
+C: A0289 UID STORE 1492 +FLAGS (\Deleted)
+S: * <n> FETCH (FLAGS (\Deleted \Recent \Seen) UID 1492)
+S: A0289 OK command completed in 514 microsec.
+#    (0.001s)
+C: A0290 UID EXPUNGE 1492
+S: * <n> EXPUNGE
+S: A0290 OK EXPUNGE
+#    (3.348s)
+C: A0291 EXAMINE "Trash"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057526]
+S: A0291 OK [READ-ONLY] EXAMINE
+#    (0.020s)
+C: A0292 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p3@pmx.invalid>"
+S: * SEARCH
+S: A0292 OK command completed in 135539 microsec.
+#    (0.136s)
+C: A0293 EXAMINE "Folders/pmx-test"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 1 EXISTS
+S: * 0 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT 4]
+S: * OK [UIDVALIDITY 100058871]
+S: A0293 OK [READ-ONLY] EXAMINE
+#    (0.000s)
+C: A0294 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p3@pmx.invalid>"
+S: * SEARCH 3
+S: A0294 OK command completed in 253 microsec.
+#    (0.000s)
+C: A0295 SELECT "Folders/pmx-test"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * 1 EXISTS
+S: * 0 RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)] Flags permitted
+S: * OK [UIDNEXT 4] Predicted next UID
+S: * OK [UIDVALIDITY 100058871] UIDs valid
+S: A0295 OK [READ-WRITE] SELECT
+#    (0.000s)
+C: A0296 UID MOVE 3 "Trash"
+S: * OK [COPYUID 100057526 3 1493]
+S: * 1 EXPUNGE
+S: A0296 OK command completed in 1421990 microsec.
+#    (1.422s)
+C: A0297 EXAMINE "Trash"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057526]
+S: A0297 OK [READ-ONLY] EXAMINE
+#    (0.018s)
+C: A0298 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p3@pmx.invalid>"
+S: * SEARCH 1493
+S: A0298 OK command completed in 113462 microsec.
+#    (0.114s)
+# LAG P3 visible in Trash after 0.1s
+C: A0299 EXAMINE "Trash"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057526]
+S: A0299 OK [READ-ONLY] EXAMINE
+#    (0.006s)
+C: A0300 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p3@pmx.invalid>"
+S: * SEARCH 1493
+S: A0300 OK command completed in 88279 microsec.
+#    (0.089s)
+C: A0301 SELECT "Trash"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)] Flags permitted
+S: * OK [UIDNEXT <n>] Predicted next UID
+S: * OK [UIDVALIDITY 100057526] UIDs valid
+S: A0301 OK [READ-WRITE] SELECT
+#    (0.008s)
+C: A0302 UID STORE 1493 +FLAGS (\Deleted)
+S: * <n> FETCH (FLAGS (\Deleted \Recent \Seen) UID 1493)
+S: A0302 OK command completed in 429 microsec.
+#    (0.001s)
+C: A0303 UID EXPUNGE 1493
+S: * <n> EXPUNGE
+S: A0303 OK EXPUNGE
+#    (2.964s)
+C: A0304 UNSELECT
+S: A0304 OK UNSELECT
+#    (0.001s)
+C: A0305 DELETE "Labels/pmx-test-l1"
+S: A0305 NO no such mailbox
+#    (0.002s)
+C: A0306 DELETE "Labels/pmx-test-l2"
+S: A0306 OK DELETE
+#    (0.466s)
+C: A0307 DELETE "Folders/pmx-test/sub"
+S: A0307 OK DELETE
+#    (0.396s)
+C: A0308 DELETE "Folders/pmx-test"
+S: A0308 OK DELETE
+#    (0.395s)
+C: A0309 LIST "" "*pmx-test*"
+S: A0309 OK LIST
+#    (0.006s)
+C: A0310 EXAMINE "All Mail"
+S: * FLAGS (\Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS (\Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057525]
+S: * OK [UNSEEN <n>]
+S: A0310 OK [READ-ONLY] EXAMINE
+#    (0.062s)
+C: A0311 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH 6349
+S: A0311 OK command completed in 465322 microsec.
+#    (0.466s)
+C: A0312 EXAMINE "All Mail"
+S: * FLAGS (\Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS (\Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057525]
+S: * OK [UNSEEN <n>]
+S: A0312 OK [READ-ONLY] EXAMINE
+#    (0.062s)
+C: A0313 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH 6349
+S: A0313 OK command completed in 349163 microsec.
+#    (0.350s)
+C: A0314 EXAMINE "All Mail"
+S: * FLAGS (\Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS (\Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057525]
+S: * OK [UNSEEN <n>]
+S: A0314 OK [READ-ONLY] EXAMINE
+#    (0.044s)
+C: A0315 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH 6349
+S: A0315 OK command completed in 389462 microsec.
+#    (0.390s)
+C: A0316 EXAMINE "All Mail"
+S: * FLAGS (\Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS (\Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057525]
+S: * OK [UNSEEN <n>]
+S: A0316 OK [READ-ONLY] EXAMINE
+#    (0.048s)
+C: A0317 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH 6349
+S: A0317 OK command completed in 412569 microsec.
+#    (0.413s)
+C: A0318 EXAMINE "All Mail"
+S: * FLAGS (\Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS (\Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057525]
+S: * OK [UNSEEN <n>]
+S: A0318 OK [READ-ONLY] EXAMINE
+#    (0.048s)
+C: A0319 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH 6349
+S: A0319 OK command completed in 644129 microsec.
+#    (0.645s)
+C: A0320 EXAMINE "All Mail"
+S: * FLAGS (\Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS (\Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057525]
+S: * OK [UNSEEN <n>]
+S: A0320 OK [READ-ONLY] EXAMINE
+#    (0.062s)
+C: A0321 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH
+S: A0321 OK command completed in 498830 microsec.
+#    (0.499s)
+# LAG P1 gone in All Mail after 18.1s
+C: A0322 EXAMINE "All Mail"
+S: * FLAGS (\Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS (\Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057525]
+S: * OK [UNSEEN <n>]
+S: A0322 OK [READ-ONLY] EXAMINE
+#    (0.028s)
+C: A0323 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p2@pmx.invalid>"
+S: * SEARCH
+S: A0323 OK command completed in 441175 microsec.
+#    (0.441s)
+# LAG P2 gone in All Mail after 0.5s
+C: A0324 EXAMINE "All Mail"
+S: * FLAGS (\Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS (\Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057525]
+S: * OK [UNSEEN <n>]
+S: A0324 OK [READ-ONLY] EXAMINE
+#    (0.027s)
+C: A0325 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p3@pmx.invalid>"
+S: * SEARCH
+S: A0325 OK command completed in 441747 microsec.
+#    (0.442s)
+# LAG P3 gone in All Mail after 0.5s
+C: A0326 EXAMINE "All Mail"
+S: * FLAGS (\Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS (\Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057525]
+S: * OK [UNSEEN <n>]
+S: A0326 OK [READ-ONLY] EXAMINE
+#    (0.026s)
+C: A0327 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH
+S: A0327 OK command completed in 385046 microsec.
+#    (0.385s)
+C: A0328 EXAMINE "Trash"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057526]
+S: A0328 OK [READ-ONLY] EXAMINE
+#    (0.020s)
+C: A0329 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH
+S: A0329 OK command completed in 85011 microsec.
+#    (0.085s)
+C: A0330 EXAMINE "Spam"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057520]
+S: * OK [UNSEEN <n>]
+S: A0330 OK [READ-ONLY] EXAMINE
+#    (0.001s)
+C: A0331 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH
+S: A0331 OK command completed in 3204 microsec.
+#    (0.003s)
+C: A0332 EXAMINE "Drafts"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057509]
+S: A0332 OK [READ-ONLY] EXAMINE
+#    (0.001s)
+C: A0333 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH
+S: A0333 OK command completed in 121 microsec.
+#    (0.000s)
+C: A0334 EXAMINE "INBOX"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057516]
+S: * OK [UNSEEN <n>]
+S: A0334 OK [READ-ONLY] EXAMINE
+#    (0.009s)
+C: A0335 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p1@pmx.invalid>"
+S: * SEARCH
+S: A0335 OK command completed in 66853 microsec.
+#    (0.067s)
+# FINAL P1: gone everywhere
+C: A0336 EXAMINE "All Mail"
+S: * FLAGS (\Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS (\Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057525]
+S: * OK [UNSEEN <n>]
+S: A0336 OK [READ-ONLY] EXAMINE
+#    (0.042s)
+C: A0337 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p2@pmx.invalid>"
+S: * SEARCH
+S: A0337 OK command completed in 328327 microsec.
+#    (0.329s)
+C: A0338 EXAMINE "Trash"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057526]
+S: A0338 OK [READ-ONLY] EXAMINE
+#    (0.006s)
+C: A0339 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p2@pmx.invalid>"
+S: * SEARCH
+S: A0339 OK command completed in 74567 microsec.
+#    (0.075s)
+C: A0340 EXAMINE "Spam"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057520]
+S: * OK [UNSEEN <n>]
+S: A0340 OK [READ-ONLY] EXAMINE
+#    (0.001s)
+C: A0341 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p2@pmx.invalid>"
+S: * SEARCH
+S: A0341 OK command completed in 3168 microsec.
+#    (0.003s)
+C: A0342 EXAMINE "Drafts"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057509]
+S: A0342 OK [READ-ONLY] EXAMINE
+#    (0.001s)
+C: A0343 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p2@pmx.invalid>"
+S: * SEARCH
+S: A0343 OK command completed in 264 microsec.
+#    (0.001s)
+C: A0344 EXAMINE "INBOX"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057516]
+S: * OK [UNSEEN <n>]
+S: A0344 OK [READ-ONLY] EXAMINE
+#    (0.004s)
+C: A0345 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p2@pmx.invalid>"
+S: * SEARCH
+S: A0345 OK command completed in 64763 microsec.
+#    (0.065s)
+# FINAL P2: gone everywhere
+C: A0346 EXAMINE "All Mail"
+S: * FLAGS (\Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS (\Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057525]
+S: * OK [UNSEEN <n>]
+S: A0346 OK [READ-ONLY] EXAMINE
+#    (0.025s)
+C: A0347 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p3@pmx.invalid>"
+S: * SEARCH
+S: A0347 OK command completed in 356605 microsec.
+#    (0.357s)
+C: A0348 EXAMINE "Trash"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057526]
+S: A0348 OK [READ-ONLY] EXAMINE
+#    (0.006s)
+C: A0349 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p3@pmx.invalid>"
+S: * SEARCH
+S: A0349 OK command completed in 77573 microsec.
+#    (0.078s)
+C: A0350 EXAMINE "Spam"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057520]
+S: * OK [UNSEEN <n>]
+S: A0350 OK [READ-ONLY] EXAMINE
+#    (0.001s)
+C: A0351 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p3@pmx.invalid>"
+S: * SEARCH
+S: A0351 OK command completed in 2310 microsec.
+#    (0.002s)
+C: A0352 EXAMINE "Drafts"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057509]
+S: A0352 OK [READ-ONLY] EXAMINE
+#    (0.000s)
+C: A0353 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p3@pmx.invalid>"
+S: * SEARCH
+S: A0353 OK command completed in 184 microsec.
+#    (0.000s)
+C: A0354 EXAMINE "INBOX"
+S: * FLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)
+S: * <n> EXISTS
+S: * <n> RECENT
+S: * OK [PERMANENTFLAGS ($Forwarded Forwarded \Deleted \Flagged \Seen)]
+S: * OK [UIDNEXT <n>]
+S: * OK [UIDVALIDITY 100057516]
+S: * OK [UNSEEN <n>]
+S: A0354 OK [READ-ONLY] EXAMINE
+#    (0.005s)
+C: A0355 UID SEARCH HEADER Message-ID "<pmx-probe-75c8a9-p3@pmx.invalid>"
+S: * SEARCH
+S: A0355 OK command completed in 127068 microsec.
+#    (0.127s)
+# FINAL P3: gone everywhere
+C: A0356 STATUS "All Mail" (MESSAGES UIDNEXT UIDVALIDITY)
+S: * STATUS "All Mail" (MESSAGES <n> UIDNEXT <n> UIDVALIDITY 100057525)
+S: A0356 OK STATUS
+#    (0.043s)
+C: A0357 LOGOUT
+S: * BYE
+S: A0357 OK LOGOUT
+#    (0.000s)
+# === probe round 3 finished ===

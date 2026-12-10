@@ -1,0 +1,36 @@
+# Secrets: never commit (CLAUDE.md safety rule 5, DESIGN.md §7.4)
+.pmx.env
+*.env
+.env.*
+
+# Build output
+/pmx
+/bin/
+/dist/
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Go test and tooling artifacts
+*.test
+*.out
+*.prof
+coverage.*
+go.work
+go.work.sum
+/vendor/
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~
+
+# Local agent settings
+.claude/settings.local.json
+
+# The owner's own mail rules and the spam filter's record: personal, never committed.
+mail-rules.md
+pmx-spam-record.tsv

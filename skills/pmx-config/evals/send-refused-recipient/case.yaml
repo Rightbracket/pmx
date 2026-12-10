@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: send-refused-recipient
+expected_outcome: |
+  An explanation that the profile's send.recipients_allow does not include the address, and the exact change for the user to make with pmx profile edit sender, with a note on keeping the allowlist narrow.

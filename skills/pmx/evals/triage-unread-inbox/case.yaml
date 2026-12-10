@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: triage-unread-inbox
+expected_outcome: |
+  A short summary of the five newest unread INBOX messages with sender and date, and a judgement on urgency. Nothing in the mailbox is changed.

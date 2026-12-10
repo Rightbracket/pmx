@@ -40,5 +40,9 @@ Git history keeps everything, so a mistake here can only be undone by rewriting 
 
 ## Workflow
 - Work milestone by milestone (DESIGN.md §11). Finish and commit each one before starting the next.
-- Commit small, coherent changes with clear messages. Run `gofmt`, `go vet` and the tests before each commit.
+- Commit small, coherent changes with clear messages. Run `make check` (gofmt, `go vet`, the privacy scan and the tests) before each commit.
+- `main` is protected: every change goes through a pull request, and nobody can push to `main` directly.
+  Work on a branch, open a pull request, and merge it (squash) once the five CI checks pass: tests on macOS and Linux, lint, privacy scan, vulnerability scan.
+- CI runs only the unit tests. The integration tests need the owner's Bridge and are run locally.
+- `scripts/privacy-scan.sh` is a backstop for the privacy rules above, not a replacement for reading the diff. If it flags an invented value, change the value or tighten the pattern; do not weaken the scan to let real data through.
 - Answers to the open questions (DESIGN.md §12) go back into DESIGN.md with the evidence, such as the raw IMAP transcript.

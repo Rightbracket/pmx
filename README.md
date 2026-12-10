@@ -161,7 +161,8 @@ The `pmx-config` skill walks through all of it.
 make check
 ```
 
-That runs formatting checks, `go vet` and the unit tests, none of which touch the network or Bridge.
+That runs formatting checks, `go vet`, a scan for private data and the unit tests, none of which touch the network or Bridge.
+Changes reach `main` through pull requests, which must pass the same checks in CI on macOS and Linux.
 Read [CLAUDE.md](CLAUDE.md) before working on the code: it holds the safety rules for developing against a live mailbox.
 
 ## License

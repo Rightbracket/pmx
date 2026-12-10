@@ -163,3 +163,7 @@ make check
 
 That runs formatting checks, `go vet` and the unit tests, none of which touch the network or Bridge.
 Read [CLAUDE.md](CLAUDE.md) before working on the code: it holds the safety rules for developing against a live mailbox.
+
+## License
+
+[MIT](LICENSE).

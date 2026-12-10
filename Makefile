@@ -1,4 +1,4 @@
-.PHONY: build test it lint check docs install-skills
+.PHONY: build test it lint privacy vuln check docs install-skills
 
 build:
 	go build -o pmx ./cmd/pmx
@@ -16,7 +16,15 @@ lint:
 	@test -z "$$(gofmt -l .)" || (echo "gofmt needed:"; gofmt -l .; exit 1)
 	go vet ./...
 
-check: lint test
+# Fail on private data a pattern can recognise (see CLAUDE.md).
+privacy:
+	scripts/privacy-scan.sh
+
+# Known vulnerabilities in the dependencies the code calls.
+vuln:
+	go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...
+
+check: lint privacy test
 
 # Regenerate the command reference the pmx skill ships with.
 docs:
